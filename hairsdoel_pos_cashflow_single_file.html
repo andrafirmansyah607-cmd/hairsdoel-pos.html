@@ -1,0 +1,2128 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HAIRS'DOEL — POS, Rekapan & Cashflow</title>
+  <meta name="theme-color" content="#000000" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black" />
+  <meta name="apple-mobile-web-app-title" content="HAIRS'DOEL" />
+  <link id="pwa-icon" rel="icon" type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='96' fill='%23000000'/%3E%3Cg stroke='%23FFFFFF' stroke-linecap='round' stroke-linejoin='round' fill='none'%3E%3Cellipse cx='192' cy='148' rx='34' ry='44' stroke-width='18' transform='rotate(-14 192 148)'/%3E%3Cellipse cx='320' cy='148' rx='34' ry='44' stroke-width='18' transform='rotate(14 320 148)'/%3E%3Cpath d='M210 186 L342 406' stroke-width='22'/%3E%3Cpath d='M302 186 L170 406' stroke-width='22'/%3E%3Ccircle cx='256' cy='272' r='14' fill='%23FFFFFF' stroke='none'/%3E%3C/g%3E%3C/svg%3E" />
+  <link rel="apple-touch-icon"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='96' fill='%23000000'/%3E%3Cg stroke='%23FFFFFF' stroke-linecap='round' stroke-linejoin='round' fill='none'%3E%3Cellipse cx='192' cy='148' rx='34' ry='44' stroke-width='18' transform='rotate(-14 192 148)'/%3E%3Cellipse cx='320' cy='148' rx='34' ry='44' stroke-width='18' transform='rotate(14 320 148)'/%3E%3Cpath d='M210 186 L342 406' stroke-width='22'/%3E%3Cpath d='M302 186 L170 406' stroke-width='22'/%3E%3Ccircle cx='256' cy='272' r='14' fill='%23FFFFFF' stroke='none'/%3E%3C/g%3E%3C/svg%3E" />
+  <script>
+    // Embedded PWA Manifest (Single-File)
+    (function () {
+      const iconUri = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='96' fill='%23000000'/%3E%3Cg stroke='%23FFFFFF' stroke-linecap='round' stroke-linejoin='round' fill='none'%3E%3Cellipse cx='192' cy='148' rx='34' ry='44' stroke-width='18' transform='rotate(-14 192 148)'/%3E%3Cellipse cx='320' cy='148' rx='34' ry='44' stroke-width='18' transform='rotate(14 320 148)'/%3E%3Cpath d='M210 186 L342 406' stroke-width='22'/%3E%3Cpath d='M302 186 L170 406' stroke-width='22'/%3E%3Ccircle cx='256' cy='272' r='14' fill='%23FFFFFF' stroke='none'/%3E%3C/g%3E%3C/svg%3E";
+      const manifest = {
+        name: "HAIRS'DOEL POS & Cashflow",
+        short_name: "HAIRS'DOEL",
+        description: "Aplikasi Kasir (POS), Rekapan Harian & Bulanan, serta Cashflow Hairs'Doel Barber & Studio",
+        start_url: location.href,
+        display: "standalone",
+        background_color: "#000000",
+        theme_color: "#000000",
+        orientation: "portrait-primary",
+        icons: [{ src: iconUri, sizes: "192x192 512x512", type: "image/svg+xml", purpose: "any maskable" }]
+      };
+      const blob = new Blob([JSON.stringify(manifest)], { type: "application/manifest+json" });
+      const link = document.createElement("link");
+      link.rel = "manifest";
+      link.href = URL.createObjectURL(blob);
+      document.head.appendChild(link);
+    })();
+  </script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap"
+    rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: #F4F4F5;
+      color: #000000;
+      font-family: 'Inter', sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+
+    .brutal-card {
+      background: #FFFFFF;
+      border: 1.5px solid #000000;
+      border-radius: 6px;
+    }
+
+    .brutal-btn {
+      border: 1.5px solid #000000;
+      border-radius: 6px;
+      font-weight: 600;
+      transition: all 0.12s ease;
+    }
+
+    .brutal-btn-primary {
+      background: #000000;
+      color: #FFFFFF;
+    }
+
+    .brutal-btn-primary:hover:not(:disabled) {
+      background: #27272A;
+    }
+
+    .brutal-btn-outline {
+      background: #FFFFFF;
+      color: #000000;
+    }
+
+    .brutal-btn-outline:hover:not(:disabled) {
+      background: #000000;
+      color: #FFFFFF;
+    }
+
+    .brutal-btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    .brutal-input {
+      border: 1.5px solid #000000;
+      border-radius: 6px;
+      background: #FFFFFF;
+      color: #000000;
+      outline: none;
+    }
+
+    .brutal-input:focus {
+      box-shadow: 0 0 0 2px #00000022;
+    }
+
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: #F4F4F5;
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: #000000;
+      border-radius: 3px;
+    }
+
+    @media print {
+      body * {
+        visibility: hidden !important;
+      }
+
+      #print-area,
+      #print-area * {
+        visibility: visible !important;
+      }
+
+      #print-area {
+        position: absolute !important;
+        left: 0 !important;
+        top: 0 !important;
+        width: 100% !important;
+        background: #FFFFFF !important;
+        color: #000000 !important;
+        padding: 16px !important;
+        border: none !important;
+        display: block !important;
+      }
+
+      .no-print {
+        display: none !important;
+      }
+    }
+  </style>
+</head>
+
+<body class="min-h-screen flex flex-col">
+
+  <!-- TOP HEADER -->
+  <header class="bg-black text-white border-b-2 border-black sticky top-0 z-30 no-print">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-3">
+      <!-- Brand with Inline SVG Logo -->
+      <div class="flex items-center gap-3">
+        <div id="header-logo" class="h-8 sm:h-9 flex items-center text-white" aria-label="HAIRS'DOEL Logo"></div>
+        <div class="hidden sm:block border-l border-zinc-700 pl-3">
+          <p class="text-[10px] font-mono text-zinc-300 leading-tight uppercase tracking-widest">Barber &amp; Studio</p>
+          <p class="text-[10px] font-mono text-zinc-400 leading-tight">POS • Rekapan • Cashflow</p>
+        </div>
+      </div>
+
+      <!-- Branch Switcher, Clock & Lock -->
+      <div class="flex items-center gap-2 sm:gap-3 flex-wrap">
+        <select id="branch-switcher" aria-label="Pilih Cabang"
+          class="bg-white text-black text-xs sm:text-sm font-semibold px-3 py-2 rounded border border-white cursor-pointer focus:outline-none">
+          <option value="pajajaran">Hairs'Doel Studio (Pajajaran)</option>
+          <option value="muararajeun">Hairs'Doel HnR Studio (Muararajeun)</option>
+          <option value="all" id="opt-all-branches" disabled>Semua Cabang (Gabungan)</option>
+        </select>
+
+        <div id="live-clock"
+          class="hidden md:block font-mono text-xs bg-zinc-900 border border-zinc-700 px-3 py-2 rounded text-zinc-200 tabular-nums">
+          --:--:-- WIB
+        </div>
+
+        <button id="btn-lock-toggle" title="Status Keamanan PIN"
+          class="bg-zinc-900 hover:bg-zinc-800 border border-zinc-600 text-white px-3 py-2 rounded text-xs font-mono flex items-center gap-1.5 cursor-pointer">
+          <span id="lock-icon">
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          </span>
+          <span id="lock-label">TERKUNCI</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Navigation Tabs -->
+    <nav class="bg-white text-black border-t border-black overflow-x-auto">
+      <div class="max-w-7xl mx-auto px-3 sm:px-6 flex gap-1 sm:gap-2 py-2 min-w-max">
+        <button data-tab="pos" class="nav-tab brutal-btn brutal-btn-primary px-3.5 py-2 text-xs sm:text-sm flex items-center gap-1.5 cursor-pointer">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 10h20"/></svg>
+          Kasir (POS)
+        </button>
+        <button data-tab="catalog" class="nav-tab brutal-btn brutal-btn-outline px-3.5 py-2 text-xs sm:text-sm flex items-center gap-1.5 cursor-pointer">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>
+          Katalog &amp; Stok
+          <span class="text-[9px] font-mono border border-current px-1 rounded">PIN</span>
+        </button>
+        <button data-tab="cashflow" class="nav-tab brutal-btn brutal-btn-outline px-3.5 py-2 text-xs sm:text-sm flex items-center gap-1.5 cursor-pointer">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
+          Cashflow
+          <span class="text-[9px] font-mono border border-current px-1 rounded">PIN</span>
+        </button>
+        <button data-tab="recap" class="nav-tab brutal-btn brutal-btn-outline px-3.5 py-2 text-xs sm:text-sm flex items-center gap-1.5 cursor-pointer">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+          Rekapan Harian &amp; Bulanan
+        </button>
+        <button data-tab="settings" class="nav-tab brutal-btn brutal-btn-outline px-3.5 py-2 text-xs sm:text-sm flex items-center gap-1.5 cursor-pointer">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          Pengaturan &amp; Keamanan
+          <span class="text-[9px] font-mono border border-current px-1 rounded">PIN</span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- MAIN CONTENT -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 py-4 sm:py-6 no-print">
+
+    <!-- ==================== TAB 1: POS (KASIR) ==================== -->
+    <section id="tab-pos" class="tab-panel">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-6">
+        <!-- Katalog Layanan -->
+        <div class="lg:col-span-7 xl:col-span-8 flex flex-col gap-4">
+          <div class="brutal-card p-4">
+            <div class="flex flex-wrap items-start justify-between gap-2 mb-3">
+              <div>
+                <h2 class="font-extrabold text-base sm:text-lg tracking-tight">Pricelist Layanan Resmi</h2>
+                <p id="pos-branch-subtitle" class="text-xs text-zinc-600 font-mono">Hairs'Doel Studio — Jl. Pajajaran
+                  No. 1, Bandung</p>
+                <p id="pos-branch-social" class="text-[10px] text-zinc-500 font-mono mt-0.5">Booking: 0851-9466-8088 •
+                  IG: @HAIRSDOEL</p>
+              </div>
+              <span id="pos-item-count" class="text-[11px] font-mono border border-black px-2 py-0.5 rounded bg-zinc-100">0 layanan</span>
+            </div>
+
+            <!-- Category Filter Pills -->
+            <div id="category-pills" class="flex flex-wrap gap-1.5 mb-3"></div>
+
+            <!-- Search Bar -->
+            <div class="relative mb-3">
+              <input id="pos-search" type="text" placeholder="Cari layanan (mis. Haircut, Perming, Lobe, Colouring)..."
+                class="brutal-input w-full px-3 py-2 text-sm font-medium" />
+            </div>
+
+            <!-- Piercing Note Banner (conditional) -->
+            <div id="piercing-note"
+              class="hidden mb-3 px-3 py-2 bg-zinc-100 border border-black rounded text-[11px] font-mono">
+              *Catatan Piercing: <strong>Belum termasuk aksesoris</strong> (Jewelry not include).
+            </div>
+
+            <!-- Catalog Grid -->
+            <div id="catalog-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-2.5"></div>
+          </div>
+
+          <!-- Ringkasan Cepat Hari Ini -->
+          <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
+            <div class="brutal-card p-3">
+              <p class="text-[11px] font-mono uppercase text-zinc-600">Transaksi Hari Ini</p>
+              <p id="pos-stat-count" class="font-mono font-bold text-xl sm:text-2xl tabular-nums mt-0.5">0</p>
+            </div>
+            <div class="brutal-card p-3">
+              <p class="text-[11px] font-mono uppercase text-zinc-600">Omzet Hari Ini</p>
+              <p id="pos-stat-omzet" class="font-mono font-bold text-xl sm:text-2xl tabular-nums mt-0.5">Rp0</p>
+            </div>
+            <div class="brutal-card p-3 col-span-2 sm:col-span-1">
+              <p class="text-[11px] font-mono uppercase text-zinc-600">Stylist Aktif</p>
+              <p class="font-mono font-semibold text-sm mt-1.5">Doel • Goval • Ebon</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Keranjang & Pembayaran -->
+        <div class="lg:col-span-5 xl:col-span-4">
+          <div class="brutal-card p-4 sticky top-[132px] flex flex-col gap-3">
+            <div class="flex items-center justify-between border-b-2 border-black pb-2">
+              <h2 class="font-bold text-base">Keranjang Transaksi</h2>
+              <button id="btn-clear-cart" class="text-xs font-mono underline hover:font-bold cursor-pointer">Kosongkan</button>
+            </div>
+
+            <!-- Item list -->
+            <div id="cart-items"
+              class="max-h-56 overflow-y-auto divide-y divide-zinc-200 min-h-[80px] flex flex-col justify-center">
+              <p class="text-xs text-zinc-500 text-center py-6 font-mono">Keranjang masih kosong</p>
+            </div>
+
+            <!-- Stylist -->
+            <div class="pt-2 border-t border-black">
+              <label class="block text-xs font-mono uppercase font-semibold mb-1.5">Pilih Stylist / Barber</label>
+              <div id="stylist-selector" class="grid grid-cols-3 gap-2">
+                <button type="button" data-stylist="Doel" class="stylist-btn brutal-btn brutal-btn-primary py-2 text-xs cursor-pointer">Doel</button>
+                <button type="button" data-stylist="Goval" class="stylist-btn brutal-btn brutal-btn-outline py-2 text-xs cursor-pointer">Goval</button>
+                <button type="button" data-stylist="Ebon" class="stylist-btn brutal-btn brutal-btn-outline py-2 text-xs cursor-pointer">Ebon</button>
+              </div>
+            </div>
+
+            <!-- Metode Pembayaran -->
+            <div>
+              <label class="block text-xs font-mono uppercase font-semibold mb-1.5">Metode Pembayaran</label>
+              <div id="payment-selector" class="grid grid-cols-3 gap-2">
+                <button type="button" data-method="QRIS" class="pay-btn brutal-btn brutal-btn-primary py-2 text-xs cursor-pointer">QRIS</button>
+                <button type="button" data-method="Tunai" class="pay-btn brutal-btn brutal-btn-outline py-2 text-xs cursor-pointer">Tunai</button>
+                <button type="button" data-method="Transfer" class="pay-btn brutal-btn brutal-btn-outline py-2 text-xs cursor-pointer">Transfer</button>
+              </div>
+            </div>
+
+            <!-- Tunai Kembalian -->
+            <div id="cash-box" class="hidden bg-zinc-100 border border-black rounded p-2.5 space-y-2">
+              <div class="flex items-center justify-between gap-2">
+                <label for="cash-received" class="text-xs font-mono font-semibold">Uang Diterima</label>
+                <input id="cash-received" type="number" min="0" step="1000" placeholder="0"
+                  class="brutal-input w-32 px-2 py-1 text-right font-mono text-sm tabular-nums" />
+              </div>
+              <div class="flex gap-1.5 flex-wrap">
+                <button type="button" data-quick="exact" class="quick-cash text-[11px] font-mono border border-black bg-white hover:bg-black hover:text-white px-2 py-0.5 rounded cursor-pointer">Pas</button>
+                <button type="button" data-quick="50000" class="quick-cash text-[11px] font-mono border border-black bg-white hover:bg-black hover:text-white px-2 py-0.5 rounded cursor-pointer">50K</button>
+                <button type="button" data-quick="100000" class="quick-cash text-[11px] font-mono border border-black bg-white hover:bg-black hover:text-white px-2 py-0.5 rounded cursor-pointer">100K</button>
+                <button type="button" data-quick="200000" class="quick-cash text-[11px] font-mono border border-black bg-white hover:bg-black hover:text-white px-2 py-0.5 rounded cursor-pointer">200K</button>
+                <button type="button" data-quick="500000" class="quick-cash text-[11px] font-mono border border-black bg-white hover:bg-black hover:text-white px-2 py-0.5 rounded cursor-pointer">500K</button>
+              </div>
+              <div class="flex items-center justify-between pt-1 border-t border-zinc-300">
+                <span class="text-xs font-mono">Kembalian</span>
+                <span id="cash-change" class="font-mono font-bold text-sm tabular-nums">Rp0</span>
+              </div>
+            </div>
+
+            <!-- Catatan -->
+            <div>
+              <input id="cart-note" type="text" maxlength="120" placeholder="Catatan opsional (mis. nama pelanggan)"
+                class="brutal-input w-full px-2.5 py-1.5 text-xs" />
+            </div>
+
+            <!-- Total & Checkout -->
+            <div class="bg-black text-white rounded p-3 flex items-center justify-between">
+              <span class="text-xs font-mono uppercase tracking-wider">Total Bayar</span>
+              <span id="cart-total" class="font-mono font-extrabold text-xl tabular-nums">Rp0</span>
+            </div>
+
+            <button id="btn-checkout" disabled
+              class="brutal-btn brutal-btn-primary w-full py-3 text-sm tracking-wide cursor-pointer">
+              PROSES &amp; CETAK STRUK
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB BARU: KATALOG & STOK ==================== -->
+    <section id="tab-catalog" class="tab-panel hidden space-y-5">
+      <div class="brutal-card p-4 flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 class="font-bold text-lg">Katalog &amp; Stok Barang / Layanan</h2>
+          <p class="text-xs text-zinc-600 font-mono">Tambah barang baru, ubah nama, harga, maupun stok per cabang dengan
+            cepat.</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <label for="cat-tab-branch" class="text-[11px] font-mono uppercase font-semibold">Cabang:</label>
+          <select id="cat-tab-branch" class="brutal-input px-3 py-1.5 text-xs font-semibold cursor-pointer">
+            <option value="pajajaran">Hairs'Doel Studio (Pajajaran)</option>
+            <option value="muararajeun">Hairs'Doel HnR Studio (Muararajeun)</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Form Tambah Barang / Layanan -->
+      <div class="brutal-card p-4">
+        <h3 class="font-bold text-sm border-b border-black pb-2 mb-3">+ Tambah Barang / Layanan Baru</h3>
+        <form id="cat-add-form" class="grid grid-cols-1 sm:grid-cols-12 gap-2.5 items-end">
+          <div class="sm:col-span-3">
+            <label class="block text-[10px] font-mono uppercase mb-1">Nama Item</label>
+            <input id="cat-add-name" type="text" required placeholder="Mis. Pomade Matte / Haircut" class="brutal-input w-full px-2.5 py-2 text-xs" />
+          </div>
+          <div class="sm:col-span-2">
+            <label class="block text-[10px] font-mono uppercase mb-1">Kategori</label>
+            <select id="cat-add-type" class="brutal-input w-full px-2 py-2 text-xs">
+              <option value="HAIR SERVICES">HAIR SERVICES</option>
+              <option value="MANS TREATMENT">MANS TREATMENT</option>
+              <option value="MEN'S TREATMENT">MEN'S TREATMENT</option>
+              <option value="WOMEN TREATMENT">WOMEN TREATMENT</option>
+              <option value="ADDITIONAL SERVICE">ADDITIONAL SERVICE</option>
+              <option value="EAR PIERCING">EAR PIERCING</option>
+              <option value="NOSE PIERCING">NOSE PIERCING</option>
+              <option value="PRODUK">PRODUK</option>
+            </select>
+          </div>
+          <div class="sm:col-span-2">
+            <label class="block text-[10px] font-mono uppercase mb-1">Tipe</label>
+            <select id="cat-add-kind" class="brutal-input w-full px-2 py-2 text-xs font-semibold">
+              <option value="service">Jasa</option>
+              <option value="product">Produk (Stok)</option>
+            </select>
+          </div>
+          <div class="sm:col-span-2">
+            <label class="block text-[10px] font-mono uppercase mb-1">Harga (Rp)</label>
+            <input id="cat-add-price" type="number" min="500" step="500" required placeholder="35000" class="brutal-input w-full px-2.5 py-2 text-xs font-mono tabular-nums" />
+          </div>
+          <div class="sm:col-span-1">
+            <label class="block text-[10px] font-mono uppercase mb-1">Stok</label>
+            <input id="cat-add-stock" type="number" min="0" value="0" disabled class="brutal-input w-full px-2 py-2 text-xs font-mono tabular-nums disabled:bg-zinc-100 disabled:text-zinc-400" />
+          </div>
+          <div class="sm:col-span-2">
+            <button type="submit" class="brutal-btn brutal-btn-primary w-full py-2 text-xs cursor-pointer">SIMPAN</button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Tabel Daftar Katalog & Stok -->
+      <div class="brutal-card overflow-hidden">
+        <div class="p-4 border-b border-black flex flex-wrap items-center justify-between gap-2">
+          <div class="flex flex-wrap items-center gap-2">
+            <input id="cat-tab-search" type="text" placeholder="Cari nama layanan/barang..." class="brutal-input px-2.5 py-1.5 text-xs w-48 sm:w-64" />
+            <select id="cat-tab-filter" class="brutal-input px-2.5 py-1.5 text-xs">
+              <option value="Semua">Semua Kategori</option>
+            </select>
+          </div>
+          <span id="cat-tab-count" class="text-[11px] font-mono border border-black px-2 py-0.5 rounded bg-zinc-100">0 item</span>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-xs">
+            <thead class="bg-zinc-100 border-b border-black font-mono uppercase">
+              <tr>
+                <th class="p-3">Nama Item</th>
+                <th class="p-3">Kategori</th>
+                <th class="p-3">Tipe</th>
+                <th class="p-3 text-right">Harga</th>
+                <th class="p-3 text-center">Stok</th>
+                <th class="p-3 text-center">Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="cat-tab-body" class="divide-y divide-zinc-200"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: CASHFLOW ==================== -->
+    <section id="tab-cashflow" class="tab-panel hidden space-y-5">
+      <div class="brutal-card p-4 flex flex-wrap items-end justify-between gap-3">
+        <div>
+          <h2 class="font-bold text-lg">Cashflow / Arus Kas</h2>
+          <p class="text-xs text-zinc-600 font-mono">Otomatis terhubung dengan transaksi POS &amp; pencatatan manual</p>
+        </div>
+        <div class="flex flex-wrap items-end gap-2">
+          <div>
+            <label class="block text-[10px] font-mono uppercase mb-1">Bulan</label>
+            <input id="cf-month" type="month" class="brutal-input px-2.5 py-1.5 text-xs font-mono" />
+          </div>
+          <button id="btn-export-cf" class="brutal-btn brutal-btn-outline px-3 py-1.5 text-xs cursor-pointer">
+            Export CSV
+          </button>
+        </div>
+      </div>
+
+      <!-- KPI Cards -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4">
+        <div class="brutal-card p-4">
+          <p class="text-xs font-mono uppercase text-zinc-600">Total Pemasukan</p>
+          <p id="cf-in" class="font-mono font-extrabold text-2xl tabular-nums mt-1">Rp0</p>
+          <p id="cf-in-detail" class="text-[11px] font-mono text-zinc-500 mt-1">POS: Rp0 • Manual: Rp0</p>
+        </div>
+        <div class="brutal-card p-4">
+          <p class="text-xs font-mono uppercase text-zinc-600">Total Pengeluaran</p>
+          <p id="cf-out" class="font-mono font-extrabold text-2xl tabular-nums mt-1">Rp0</p>
+          <p id="cf-out-count" class="text-[11px] font-mono text-zinc-500 mt-1">0 transaksi keluar</p>
+        </div>
+        <div class="bg-black text-white border-2 border-black rounded-md p-4">
+          <p class="text-xs font-mono uppercase text-zinc-300">Saldo Bersih</p>
+          <p id="cf-net" class="font-mono font-extrabold text-2xl tabular-nums mt-1">Rp0</p>
+          <p id="cf-margin" class="text-[11px] font-mono text-zinc-300 mt-1">Margin: 0%</p>
+        </div>
+      </div>
+
+      <!-- Chart & Form -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-6">
+        <div class="lg:col-span-7 brutal-card p-4 flex flex-col">
+          <div class="flex items-center justify-between mb-3 flex-wrap gap-2">
+            <h3 class="font-bold text-sm">Grafik Pemasukan vs Pengeluaran (7 Hari Terakhir)</h3>
+            <div class="flex items-center gap-3 text-[11px] font-mono">
+              <span class="flex items-center gap-1"><span class="w-3 h-3 bg-black inline-block"></span> Masuk</span>
+              <span class="flex items-center gap-1"><span class="w-3 h-3 bg-zinc-300 border border-black inline-block"></span>
+              Keluar</span>
+            </div>
+          </div>
+          <div class="relative w-full h-56 sm:h-64">
+            <canvas id="cf-chart" class="w-full h-full"></canvas>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 brutal-card p-4">
+          <h3 class="font-bold text-sm border-b border-black pb-2 mb-3">Catat Pemasukan / Pengeluaran Manual</h3>
+          <form id="cf-form" class="space-y-2.5">
+            <div class="grid grid-cols-2 gap-2">
+              <div>
+                <label class="block text-[10px] font-mono uppercase mb-1">Jenis</label>
+                <select id="cf-type" class="brutal-input w-full px-2.5 py-2 text-xs font-semibold">
+                  <option value="expense">Pengeluaran (-)</option>
+                  <option value="income">Pemasukan (+)</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-[10px] font-mono uppercase mb-1">Tanggal</label>
+                <input id="cf-date" type="date" required class="brutal-input w-full px-2.5 py-2 text-xs font-mono" />
+              </div>
+            </div>
+            <div>
+              <label class="block text-[10px] font-mono uppercase mb-1">Kategori</label>
+              <select id="cf-category" class="brutal-input w-full px-2.5 py-2 text-xs">
+                <option value="Gaji / Komisi">Gaji / Komisi</option>
+                <option value="Sewa Tempat">Sewa Tempat</option>
+                <option value="Listrik & Air">Listrik &amp; Air</option>
+                <option value="Restok Alat & Bahan">Restok Alat &amp; Bahan</option>
+                <option value="Aksesoris Piercing">Aksesoris Piercing</option>
+                <option value="Operasional Lainnya">Operasional Lainnya</option>
+                <option value="Pendapatan Lainnya">Pendapatan Lainnya</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-[10px] font-mono uppercase mb-1">Nominal (Rp)</label>
+              <input id="cf-amount" type="number" min="100" step="100" required placeholder="Contoh: 150000"
+                class="brutal-input w-full px-2.5 py-2 text-sm font-mono tabular-nums" />
+            </div>
+            <div>
+              <label class="block text-[10px] font-mono uppercase mb-1">Keterangan</label>
+              <input id="cf-desc" type="text" maxlength="100" required placeholder="Contoh: Beli silet & tisu leher"
+                class="brutal-input w-full px-2.5 py-2 text-xs" />
+            </div>
+            <button type="submit" class="brutal-btn brutal-btn-primary w-full py-2.5 text-xs tracking-wide cursor-pointer">
+              SIMPAN ARUS KAS
+            </button>
+          </form>
+        </div>
+      </div>
+
+      <!-- Tabel Arus Kas -->
+      <div class="brutal-card overflow-hidden">
+        <div class="p-4 border-b border-black flex flex-wrap items-center justify-between gap-2">
+          <h3 class="font-bold text-sm">Riwayat Arus Kas Manual (Bulan Terpilih)</h3>
+          <input id="cf-search" type="text" placeholder="Cari kategori/keterangan..." class="brutal-input px-2.5 py-1 text-xs" />
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-xs">
+            <thead class="bg-zinc-100 border-b border-black font-mono uppercase">
+              <tr>
+                <th class="p-3">Tanggal</th>
+                <th class="p-3">Cabang</th>
+                <th class="p-3">Jenis</th>
+                <th class="p-3">Kategori</th>
+                <th class="p-3">Keterangan</th>
+                <th class="p-3 text-right">Nominal</th>
+                <th class="p-3 text-center">Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="cf-table-body" class="divide-y divide-zinc-200"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: REKAPAN HARIAN & BULANAN ==================== -->
+    <section id="tab-recap" class="tab-panel hidden space-y-5">
+      <div class="brutal-card p-4 flex flex-wrap items-end justify-between gap-3">
+        <div class="flex flex-wrap items-center gap-2">
+          <button id="recap-mode-daily" class="brutal-btn brutal-btn-primary px-3.5 py-2 text-xs cursor-pointer">Rekapan Harian</button>
+          <button id="recap-mode-monthly" class="brutal-btn brutal-btn-outline px-3.5 py-2 text-xs cursor-pointer">Rekapan Bulanan</button>
+          <div class="ml-1">
+            <input id="recap-date" type="date" class="brutal-input px-2.5 py-1.5 text-xs font-mono" />
+            <input id="recap-month" type="month" class="brutal-input px-2.5 py-1.5 text-xs font-mono hidden" />
+          </div>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button id="btn-export-recap" class="brutal-btn brutal-btn-outline px-3 py-2 text-xs cursor-pointer">Export CSV</button>
+          <button id="btn-print-recap" class="brutal-btn brutal-btn-primary px-3 py-2 text-xs cursor-pointer">Cetak Laporan</button>
+        </div>
+      </div>
+
+      <!-- KPI Summary -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+        <div class="brutal-card p-3.5">
+          <p class="text-[11px] font-mono uppercase text-zinc-600">Total Omzet</p>
+          <p id="recap-omzet" class="font-mono font-extrabold text-xl sm:text-2xl tabular-nums mt-1">Rp0</p>
+        </div>
+        <div class="brutal-card p-3.5">
+          <p class="text-[11px] font-mono uppercase text-zinc-600">Jumlah Transaksi</p>
+          <p id="recap-count" class="font-mono font-extrabold text-xl sm:text-2xl tabular-nums mt-1">0</p>
+        </div>
+        <div class="brutal-card p-3.5">
+          <p class="text-[11px] font-mono uppercase text-zinc-600">Total Layanan</p>
+          <p id="recap-services-count" class="font-mono font-extrabold text-xl sm:text-2xl tabular-nums mt-1">0</p>
+        </div>
+        <div class="brutal-card p-3.5">
+          <p class="text-[11px] font-mono uppercase text-zinc-600">Metode Terbanyak</p>
+          <p id="recap-top-method" class="font-mono font-extrabold text-xl sm:text-2xl mt-1">-</p>
+        </div>
+      </div>
+
+      <!-- Breakdown Pembayaran & Performa Stylist -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+        <div class="brutal-card p-4">
+          <h3 class="font-bold text-sm border-b border-black pb-2 mb-3">Breakdown Metode Pembayaran</h3>
+          <div id="recap-payment-breakdown" class="space-y-2.5 text-xs font-mono"></div>
+        </div>
+        <div class="brutal-card p-4">
+          <h3 class="font-bold text-sm border-b border-black pb-2 mb-3">Rekap Performa Stylist (Doel / Goval / Ebon)
+          </h3>
+          <div id="recap-stylist-breakdown" class="space-y-2.5 text-xs font-mono"></div>
+        </div>
+      </div>
+
+      <!-- Tabel Riwayat Transaksi -->
+      <div class="brutal-card overflow-hidden">
+        <div class="p-4 border-b border-black flex flex-wrap items-center justify-between gap-2">
+          <h3 class="font-bold text-sm">Riwayat Transaksi Rinci</h3>
+          <input id="recap-search" type="text" placeholder="Cari ID, stylist, layanan..." class="brutal-input px-2.5 py-1 text-xs" />
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-xs">
+            <thead class="bg-zinc-100 border-b border-black font-mono uppercase">
+              <tr>
+                <th class="p-3">ID &amp; Waktu</th>
+                <th class="p-3">Cabang</th>
+                <th class="p-3">Stylist</th>
+                <th class="p-3">Item Layanan</th>
+                <th class="p-3">Metode</th>
+                <th class="p-3 text-right">Total</th>
+                <th class="p-3 text-center">Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="recap-table-body" class="divide-y divide-zinc-200"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: PENGATURAN & KEAMANAN ==================== -->
+    <section id="tab-settings" class="tab-panel hidden space-y-5">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <!-- Info Cepat Katalog -->
+        <div class="lg:col-span-7 brutal-card p-4 flex flex-col justify-between gap-4">
+          <div>
+            <h2 class="font-bold text-base border-b border-black pb-2 mb-3">Kelola Katalog &amp; Stok</h2>
+            <p class="text-xs font-mono text-zinc-700 leading-relaxed mb-3">
+              Untuk menambah barang baru, mengganti nama layanan, mengubah harga, maupun mengatur stok produk (seperti
+              pomade/tonik), silakan gunakan tab khusus <strong>Katalog &amp; Stok</strong> di navigasi atas agar lebih
+              ringkas dan cepat.
+            </p>
+            <button type="button" id="btn-go-catalog" class="brutal-btn brutal-btn-primary px-4 py-2 text-xs cursor-pointer">
+              Buka Tab Katalog &amp; Stok →
+            </button>
+          </div>
+          <div class="border-t border-black pt-3 text-xs font-mono space-y-1.5">
+            <h3 class="font-sans font-bold text-sm mb-2">Info Cabang Hairs'Doel</h3>
+            <p><strong>1. Hairs'Doel Studio:</strong> Jl. Pajajaran No. 1, Bandung (IG: @HAIRSDOEL)</p>
+            <p><strong>2. Hairs'Doel HnR Studio:</strong> Jalan Muararajeun No. 52, Bandung (IG &amp; TikTok: HAIRSDOEL)
+            </p>
+            <p><strong>Booking WA:</strong> 0851-9466-8088</p>
+          </div>
+        </div>
+
+        <!-- Keamanan, PIN, Backup & Reset -->
+        <div class="lg:col-span-5 space-y-4">
+          <div class="brutal-card p-4">
+            <h3 class="font-bold text-sm border-b border-black pb-2 mb-3">Keamanan &amp; Ubah PIN Admin</h3>
+            <form id="pin-form" class="space-y-2.5">
+              <input id="pin-old" type="password" inputmode="numeric" maxlength="6" required placeholder="PIN Lama (default: 1234)" class="brutal-input w-full px-3 py-2 text-xs font-mono" />
+              <input id="pin-new" type="password" inputmode="numeric" minlength="4" maxlength="6" required placeholder="PIN Baru (4-6 angka)" class="brutal-input w-full px-3 py-2 text-xs font-mono" />
+              <button type="submit" class="brutal-btn brutal-btn-primary w-full py-2 text-xs cursor-pointer">PERBARUI PIN</button>
+            </form>
+          </div>
+
+          <div class="brutal-card p-4 space-y-2.5">
+            <h3 class="font-bold text-sm border-b border-black pb-2">Backup &amp; Restore Data</h3>
+            <button id="btn-backup-json" class="brutal-btn brutal-btn-outline w-full py-2 text-xs cursor-pointer">Download Backup (.JSON)</button>
+            <label class="brutal-btn brutal-btn-outline w-full py-2 text-xs flex items-center justify-center cursor-pointer">
+              Restore dari File (.JSON)
+              <input id="input-restore-json" type="file" accept=".json" class="hidden" />
+            </label>
+            <button id="btn-reset-catalog" class="brutal-btn brutal-btn-outline w-full py-2 text-xs cursor-pointer">Reset Pricelist ke Default Resmi</button>
+            <button id="btn-clear-seed" class="brutal-btn brutal-btn-outline w-full py-2 text-xs cursor-pointer">Hapus Semua Transaksi</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Audit Log -->
+      <div class="brutal-card overflow-hidden">
+        <div class="p-4 border-b border-black">
+          <h3 class="font-bold text-sm">Audit Log Aktivitas Keamanan</h3>
+        </div>
+        <div class="max-h-52 overflow-y-auto">
+          <table class="w-full text-left text-xs font-mono">
+            <thead class="bg-zinc-100 border-b border-black sticky top-0">
+              <tr>
+                <th class="p-2.5">Waktu (WIB)</th>
+                <th class="p-2.5">Aksi</th>
+                <th class="p-2.5">Detail</th>
+              </tr>
+            </thead>
+            <tbody id="audit-log-body" class="divide-y divide-zinc-200"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- MODAL: PIN LOCK -->
+  <div id="modal-pin" class="fixed inset-0 bg-black/75 z-50 hidden items-center justify-center p-4 no-print">
+    <div class="brutal-card w-full max-w-xs bg-white p-5 space-y-3 text-center">
+      <div id="pin-modal-logo" class="flex justify-center text-black"></div>
+      <h3 class="font-bold text-base">Masukkan PIN Admin</h3>
+      <p class="text-[11px] font-mono text-zinc-500">Default PIN: 1234</p>
+      <input id="pin-modal-input" type="password" inputmode="numeric" maxlength="6" placeholder="••••"
+        class="brutal-input w-full px-3 py-2 text-center font-mono text-lg tracking-widest" />
+      <p id="pin-modal-error" class="text-[11px] font-mono text-red-600 min-h-[16px]"></p>
+      <div class="grid grid-cols-2 gap-2">
+        <button type="button" id="btn-pin-cancel" class="brutal-btn brutal-btn-outline py-2 text-xs cursor-pointer">Batal</button>
+        <button type="button" id="btn-pin-submit" class="brutal-btn brutal-btn-primary py-2 text-xs cursor-pointer">Buka</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: PERINGATAN PINDAH CABANG -->
+  <div id="modal-branch-warn" class="fixed inset-0 bg-black/75 z-50 hidden items-center justify-center p-4 no-print">
+    <div class="brutal-card w-full max-w-sm bg-white p-5 space-y-3">
+      <h3 class="font-bold text-base">Keranjang Belum Kosong</h3>
+      <p class="text-xs font-mono text-zinc-700 leading-relaxed">
+        Pindah cabang akan mengosongkan item di keranjang transaksi saat ini. Lanjutkan?
+      </p>
+      <div class="grid grid-cols-2 gap-2 pt-1">
+        <button type="button" id="btn-branch-cancel" class="brutal-btn brutal-btn-outline py-2 text-xs cursor-pointer">Batal</button>
+        <button type="button" id="btn-branch-confirm" class="brutal-btn brutal-btn-primary py-2 text-xs cursor-pointer">Ya, Pindah</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: STRUK DIGITAL -->
+  <div id="modal-receipt" class="fixed inset-0 bg-black/75 z-50 hidden items-center justify-center p-4 no-print">
+    <div class="brutal-card w-full max-w-sm bg-white p-5 space-y-3">
+      <div id="receipt-logo" class="flex justify-center text-black"></div>
+      <pre id="receipt-content"
+        class="bg-zinc-50 border border-black rounded p-3 font-mono text-[11px] leading-relaxed whitespace-pre-wrap max-h-72 overflow-y-auto"></pre>
+      <div class="grid grid-cols-2 gap-2">
+        <button type="button" id="btn-copy-receipt" class="brutal-btn brutal-btn-outline py-2 text-xs cursor-pointer">Salin Teks</button>
+        <button type="button" id="btn-print-receipt" class="brutal-btn brutal-btn-primary py-2 text-xs cursor-pointer">Cetak Struk</button>
+      </div>
+      <button type="button" id="btn-close-receipt" class="brutal-btn brutal-btn-outline w-full py-2 text-xs cursor-pointer">Tutup</button>
+    </div>
+  </div>
+
+  <!-- MODAL: EDIT KATALOG / BARANG -->
+  <div id="modal-edit-item" class="fixed inset-0 bg-black/75 z-50 hidden items-center justify-center p-4 no-print">
+    <div class="brutal-card w-full max-w-sm bg-white p-5 space-y-3">
+      <div class="flex items-center justify-between border-b border-black pb-2">
+        <h3 class="font-bold text-base">Edit Layanan / Barang</h3>
+        <button type="button" id="btn-edit-close" class="text-sm font-mono font-bold cursor-pointer">×</button>
+      </div>
+      <form id="edit-item-form" class="space-y-2.5">
+        <input type="hidden" id="edit-item-id" />
+        <input type="hidden" id="edit-item-branch" />
+        <div>
+          <label class="block text-[10px] font-mono uppercase mb-1">Nama Item</label>
+          <input id="edit-item-name" type="text" required class="brutal-input w-full px-2.5 py-2 text-xs" />
+        </div>
+        <div class="grid grid-cols-2 gap-2">
+          <div>
+            <label class="block text-[10px] font-mono uppercase mb-1">Kategori</label>
+            <select id="edit-item-type" class="brutal-input w-full px-2 py-2 text-xs">
+              <option value="HAIR SERVICES">HAIR SERVICES</option>
+              <option value="MANS TREATMENT">MANS TREATMENT</option>
+              <option value="MEN'S TREATMENT">MEN'S TREATMENT</option>
+              <option value="WOMEN TREATMENT">WOMEN TREATMENT</option>
+              <option value="ADDITIONAL SERVICE">ADDITIONAL SERVICE</option>
+              <option value="EAR PIERCING">EAR PIERCING</option>
+              <option value="NOSE PIERCING">NOSE PIERCING</option>
+              <option value="PRODUK">PRODUK</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-[10px] font-mono uppercase mb-1">Tipe</label>
+            <select id="edit-item-kind" class="brutal-input w-full px-2 py-2 text-xs font-semibold">
+              <option value="service">Jasa</option>
+              <option value="product">Produk (Stok)</option>
+            </select>
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-2">
+          <div>
+            <label class="block text-[10px] font-mono uppercase mb-1">Harga (Rp)</label>
+            <input id="edit-item-price" type="number" min="500" step="500" required class="brutal-input w-full px-2.5 py-2 text-xs font-mono tabular-nums" />
+          </div>
+          <div>
+            <label class="block text-[10px] font-mono uppercase mb-1">Stok</label>
+            <input id="edit-item-stock" type="number" min="0" value="0" class="brutal-input w-full px-2.5 py-2 text-xs font-mono tabular-nums disabled:bg-zinc-100 disabled:text-zinc-400" />
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-2 pt-2">
+          <button type="button" id="btn-edit-cancel" class="brutal-btn brutal-btn-outline py-2 text-xs cursor-pointer">Batal</button>
+          <button type="submit" class="brutal-btn brutal-btn-primary py-2 text-xs cursor-pointer">Simpan Perubahan</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toast"
+    class="fixed bottom-4 right-4 z-50 hidden bg-black text-white font-mono text-xs px-4 py-2.5 rounded border border-white shadow-lg no-print">
+  </div>
+
+  <!-- HIDDEN PRINT AREA -->
+  <div id="print-area" class="hidden"></div>
+
+  <script>
+    (() => {
+      'use strict';
+
+      const STORAGE_KEY = 'hairsdoel_pos_data_v2';
+
+      // Faithful inline SVG Logo: "H [crossed barber scissors forming A] IRS'DOEL"
+      const getLogoSVG = (heightPx = 30) => `
+        <svg height="${heightPx}" viewBox="0 0 380 86" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="HAIRS'DOEL">
+          <!-- H -->
+          <text x="2" y="64" fill="currentColor" font-family="Inter, Arial Black, sans-serif" font-weight="900" font-size="56" letter-spacing="-1">H</text>
+          <!-- Crossed Barber Scissors forming 'A' -->
+          <g stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+            <!-- Left Handle Loop -->
+            <ellipse cx="64" cy="14" rx="7" ry="9" stroke-width="3.2" fill="none" transform="rotate(-14 64 14)"/>
+            <!-- Right Handle Loop -->
+            <ellipse cx="88" cy="14" rx="7" ry="9" stroke-width="3.2" fill="none" transform="rotate(14 88 14)"/>
+            <!-- Intersecting Blades forming 'A' -->
+            <path d="M67 22 L95 75" stroke-width="4.2"/>
+            <path d="M85 22 L57 75" stroke-width="4.2"/>
+            <!-- Pivot Screw -->
+            <circle cx="76" cy="40" r="2.6" fill="currentColor" stroke="none"/>
+          </g>
+          <!-- IRS'DOEL -->
+          <text x="103" y="64" fill="currentColor" font-family="Inter, Arial Black, sans-serif" font-weight="900" font-size="56" letter-spacing="-0.5">IRS'DOEL</text>
+        </svg>`;
+
+      const BRANCHES = {
+        pajajaran: {
+          name: "Hairs'Doel Studio",
+          short: 'Pajajaran',
+          address: 'Jl. Pajajaran No. 1, Bandung',
+          social: 'Booking: 0851-9466-8088 • IG: @HAIRSDOEL',
+          booking: '0851-9466-8088'
+        },
+        muararajeun: {
+          name: "Hairs'Doel HnR Studio",
+          short: 'Muararajeun',
+          address: 'Jalan Muararajeun No. 52, Bandung',
+          social: 'Booking: 0851-9466-8088 • IG & TikTok: HAIRSDOEL',
+          booking: '0851-9466-8088'
+        }
+      };
+
+      const STYLISTS = ['Doel', 'Goval', 'Ebon'];
+
+      // Escape HTML to prevent XSS
+      const esc = (str) => String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+
+      const fmtRp = (num) => 'Rp' + Math.round(Number(num) || 0).toLocaleString('id-ID');
+
+      const todayStr = () => {
+        const d = new Date();
+        return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+      };
+      const thisMonthStr = () => todayStr().slice(0, 7);
+      const nowTimeWIB = () => new Date().toLocaleString('id-ID', { timeZone: 'Asia/Jakarta', hour12: false });
+
+      // EXACT SEPARATE PRICELISTS PER BRANCH
+      const defaultCatalog = () => ({
+        pajajaran: [
+          // HAIR SERVICES
+          { id: 'pj-hs-1', name: "Man's Haircut", type: 'HAIR SERVICES', price: 30000 },
+          { id: 'pj-hs-2', name: "Man's Cut and Wash", type: 'HAIR SERVICES', price: 40000 },
+          { id: 'pj-hs-3', name: "Women's Haircut", type: 'HAIR SERVICES', price: 50000 },
+          { id: 'pj-hs-4', name: "Women's Cut and Wash", type: 'HAIR SERVICES', price: 65000 },
+          { id: 'pj-hs-5', name: "Kid's Haircut (1 - 12 Thn)", type: 'HAIR SERVICES', price: 25000 },
+          // MANS TREATMENT
+          { id: 'pj-mt-1', name: 'Creambath', type: 'MANS TREATMENT', price: 25000 },
+          { id: 'pj-mt-2', name: 'Perming Curly ★', type: 'MANS TREATMENT', price: 200000 },
+          { id: 'pj-mt-3', name: 'Down Perm / Root Lift ★', type: 'MANS TREATMENT', price: 100000 },
+          { id: 'pj-mt-4', name: 'Hairlight ★', type: 'MANS TREATMENT', price: 200000 },
+          { id: 'pj-mt-5', name: 'Hair Colouring ★', type: 'MANS TREATMENT', price: 250000 },
+          { id: 'pj-mt-6', name: 'Basic Colour (Black)', type: 'MANS TREATMENT', price: 45000 },
+          // WOMEN TREATMENT
+          { id: 'pj-wt-1', name: 'Cuci & Catok / Blow', type: 'WOMEN TREATMENT', price: 25000 },
+          { id: 'pj-wt-2', name: 'Creambath', type: 'WOMEN TREATMENT', price: 35000 },
+          { id: 'pj-wt-3', name: 'Smoothing ★', type: 'WOMEN TREATMENT', price: 250000 },
+          { id: 'pj-wt-4', name: 'Hair Colouring ★', type: 'WOMEN TREATMENT', price: 400000 },
+          { id: 'pj-wt-5', name: 'Hairlight ★', type: 'WOMEN TREATMENT', price: 350000 },
+          { id: 'pj-wt-6', name: 'Basic Colour (Black) ★', type: 'WOMEN TREATMENT', price: 80000 },
+          // ADDITIONAL SERVICE
+          { id: 'pj-as-1', name: "Hairwash + Styling (Man'n)", type: 'ADDITIONAL SERVICE', price: 15000 },
+          { id: 'pj-as-2', name: 'Shaving', type: 'ADDITIONAL SERVICE', price: 15000 },
+          { id: 'pj-as-3', name: 'Head Massage', type: 'ADDITIONAL SERVICE', price: 15000 },
+          { id: 'pj-as-4', name: 'Black Mask', type: 'ADDITIONAL SERVICE', price: 20000 },
+          { id: 'pj-as-5', name: 'Sheet Mask', type: 'ADDITIONAL SERVICE', price: 20000 },
+          // EAR PIERCING
+          { id: 'pj-ep-1', name: 'Lobe', type: 'EAR PIERCING', price: 50000 },
+          { id: 'pj-ep-2', name: 'Double Lobe', type: 'EAR PIERCING', price: 80000 },
+          { id: 'pj-ep-3', name: 'Upper Lobe', type: 'EAR PIERCING', price: 50000 },
+          { id: 'pj-ep-4', name: 'Mix (Lobe + Helix)', type: 'EAR PIERCING', price: 80000 },
+          { id: 'pj-ep-5', name: 'Helix, Flat, Conch', type: 'EAR PIERCING', price: 50000 },
+          { id: 'pj-ep-6', name: 'Industrial', type: 'EAR PIERCING', price: 90000 },
+          // NOSE PIERCING
+          { id: 'pj-np-1', name: 'Nostril', type: 'NOSE PIERCING', price: 80000 },
+          { id: 'pj-np-2', name: 'Septum', type: 'NOSE PIERCING', price: 80000 },
+          { id: 'pj-np-3', name: 'Bridge', type: 'NOSE PIERCING', price: 80000 }
+        ],
+        muararajeun: [
+          // HAIR SERVICES
+          { id: 'mr-hs-1', name: "Men's Haircut and Wash", type: 'HAIR SERVICES', price: 50000 },
+          { id: 'mr-hs-2', name: "Men's Haircut", type: 'HAIR SERVICES', price: 40000 },
+          { id: 'mr-hs-3', name: "Women's Haircut", type: 'HAIR SERVICES', price: 50000 },
+          { id: 'mr-hs-4', name: 'Women Cut and Wash', type: 'HAIR SERVICES', price: 65000 },
+          // MEN'S TREATMENT
+          { id: 'mr-mt-1', name: 'Creambath', type: "MEN'S TREATMENT", price: 25000 },
+          { id: 'mr-mt-2', name: 'Perming Curly', type: "MEN'S TREATMENT", price: 250000 },
+          { id: 'mr-mt-3', name: 'Down Perm / Root Lift', type: "MEN'S TREATMENT", price: 75000 },
+          { id: 'mr-mt-4', name: 'Highlight', type: "MEN'S TREATMENT", price: 250000 },
+          { id: 'mr-mt-5', name: 'Hair Colouring', type: "MEN'S TREATMENT", price: 320000 },
+          { id: 'mr-mt-6', name: 'Basic Colour (Black)', type: "MEN'S TREATMENT", price: 55000 },
+          // WOMEN TREATMENT
+          { id: 'mr-wt-1', name: 'Cuci & Catok / Blow', type: 'WOMEN TREATMENT', price: 35000 },
+          { id: 'mr-wt-2', name: 'Creambath', type: 'WOMEN TREATMENT', price: 35000 },
+          { id: 'mr-wt-3', name: 'Smoothing', type: 'WOMEN TREATMENT', price: 250000 },
+          { id: 'mr-wt-4', name: 'Hair Colouring', type: 'WOMEN TREATMENT', price: 400000 },
+          { id: 'mr-wt-5', name: 'Highlight', type: 'WOMEN TREATMENT', price: 350000 },
+          { id: 'mr-wt-6', name: 'Basic Colour (Black)', type: 'WOMEN TREATMENT', price: 80000 },
+          // ADDITIONAL SERVICE
+          { id: 'mr-as-1', name: 'Hairwash + Styling (Men)', type: 'ADDITIONAL SERVICE', price: 15000 },
+          { id: 'mr-as-2', name: 'Shaving', type: 'ADDITIONAL SERVICE', price: 15000 },
+          { id: 'mr-as-3', name: 'Head Massage', type: 'ADDITIONAL SERVICE', price: 15000 },
+          { id: 'mr-as-4', name: 'Black Mask', type: 'ADDITIONAL SERVICE', price: 20000 },
+          { id: 'mr-as-5', name: 'Sheet Mask', type: 'ADDITIONAL SERVICE', price: 20000 },
+          // EAR PIERCING
+          { id: 'mr-ep-1', name: 'Lobe', type: 'EAR PIERCING', price: 50000 },
+          { id: 'mr-ep-2', name: 'Double Lobe', type: 'EAR PIERCING', price: 90000 },
+          { id: 'mr-ep-3', name: 'Upper Lobe', type: 'EAR PIERCING', price: 50000 },
+          { id: 'mr-ep-4', name: 'Mix (Lobe-Helix)', type: 'EAR PIERCING', price: 90000 },
+          { id: 'mr-ep-5', name: 'Helix, Flat, Conch', type: 'EAR PIERCING', price: 60000 },
+          { id: 'mr-ep-6', name: 'Industrial', type: 'EAR PIERCING', price: 110000 },
+          // NOSE PIERCING
+          { id: 'mr-np-1', name: 'Nostril', type: 'NOSE PIERCING', price: 90000 },
+          { id: 'mr-np-2', name: 'Septum', type: 'NOSE PIERCING', price: 90000 },
+          { id: 'mr-np-3', name: 'Bridge', type: 'NOSE PIERCING', price: 90000 }
+        ]
+      });
+
+      const createSeedData = () => {
+        const t = todayStr();
+        const ym = thisMonthStr();
+        const dPrev = `${ym}-05`;
+        return {
+          pin: '1234',
+          catalog: defaultCatalog(),
+          transactions: [
+            {
+              id: `HD-${t.replace(/-/g, '')}-001`,
+              branch: 'pajajaran',
+              date: t,
+              time: '10:15',
+              stylist: 'Doel',
+              method: 'QRIS',
+              items: [{ name: "Man's Cut and Wash", price: 40000, qty: 1 }, { name: 'Shaving', price: 15000, qty: 1 }],
+              total: 55000,
+              note: 'Raka'
+            },
+            {
+              id: `HD-${t.replace(/-/g, '')}-002`,
+              branch: 'pajajaran',
+              date: t,
+              time: '11:30',
+              stylist: 'Goval',
+              method: 'Tunai',
+              items: [{ name: 'Perming Curly ★', price: 200000, qty: 1 }, { name: 'Black Mask', price: 20000, qty: 1 }],
+              total: 220000,
+              note: 'Reza'
+            },
+            {
+              id: `HD-${t.replace(/-/g, '')}-003`,
+              branch: 'muararajeun',
+              date: t,
+              time: '13:05',
+              stylist: 'Ebon',
+              method: 'Transfer',
+              items: [{ name: "Men's Haircut and Wash", price: 50000, qty: 1 }, { name: 'Lobe', price: 50000, qty: 1 }],
+              total: 100000,
+              note: 'Dimas'
+            },
+            {
+              id: `HD-${dPrev.replace(/-/g, '')}-001`,
+              branch: 'muararajeun',
+              date: dPrev,
+              time: '16:20',
+              stylist: 'Doel',
+              method: 'QRIS',
+              items: [{ name: 'Hair Colouring', type: "MEN'S TREATMENT", price: 320000, qty: 1 }],
+              total: 320000,
+              note: 'Fajar'
+            }
+          ],
+          cashflow: [
+            { id: 'cf-1', branch: 'pajajaran', date: t, type: 'expense', category: 'Restok Alat & Bahan', amount: 120000, desc: 'Beli silet & tisu leher' },
+            { id: 'cf-2', branch: 'muararajeun', date: dPrev, type: 'expense', category: 'Listrik & Air', amount: 250000, desc: 'Token listrik studio' }
+          ],
+          auditLog: [
+            { time: nowTimeWIB(), action: 'INIT', detail: "Sistem Hairs'Doel POS v2 siap dengan pricelist resmi kedua cabang." }
+          ]
+        };
+      };
+
+      const loadState = () => {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return createSeedData();
+          const parsed = JSON.parse(raw);
+          if (!parsed.catalog || !Array.isArray(parsed.transactions)) return createSeedData();
+          return parsed;
+        } catch {
+          return createSeedData();
+        }
+      };
+
+      let state = loadState();
+      const saveState = () => localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      const logAudit = (action, detail) => {
+        state.auditLog.unshift({ time: nowTimeWIB(), action, detail });
+        if (state.auditLog.length > 100) state.auditLog.pop();
+        saveState();
+      };
+
+      // UI State
+      let currentTab = 'pos';
+      let currentBranch = 'pajajaran';
+      let pendingBranchSwitch = null;
+      let isUnlocked = false;
+      let pendingUnlockAction = null;
+      let cart = [];
+      let selectedStylist = 'Doel';
+      let selectedMethod = 'QRIS';
+      let catalogFilter = 'Semua';
+      let recapMode = 'daily';
+      let lastReceiptText = '';
+
+      const showToast = (msg) => {
+        const el = document.getElementById('toast');
+        el.textContent = msg;
+        el.classList.remove('hidden');
+        clearTimeout(el._t);
+        el._t = setTimeout(() => el.classList.add('hidden'), 2600);
+      };
+
+      const requirePin = (callback) => {
+        if (isUnlocked) {
+          callback();
+          return;
+        }
+        pendingUnlockAction = callback;
+        document.getElementById('pin-modal-input').value = '';
+        document.getElementById('pin-modal-error').textContent = '';
+        const modal = document.getElementById('modal-pin');
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+        setTimeout(() => document.getElementById('pin-modal-input').focus(), 50);
+      };
+
+      const updateLockUI = () => {
+        const label = document.getElementById('lock-label');
+        const icon = document.getElementById('lock-icon');
+        if (isUnlocked) {
+          label.textContent = 'TERBUKA';
+          icon.innerHTML = `<svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 9.9-1"/></svg>`;
+        } else {
+          label.textContent = 'TERKUNCI';
+          icon.innerHTML = `<svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>`;
+        }
+      };
+
+      const switchTab = (tab) => {
+        if ((tab === 'catalog' || tab === 'cashflow' || tab === 'settings') && !isUnlocked) {
+          requirePin(() => switchTab(tab));
+          return;
+        }
+        currentTab = tab;
+        document.querySelectorAll('.tab-panel').forEach((p) => p.classList.add('hidden'));
+        document.getElementById(`tab-${tab}`).classList.remove('hidden');
+
+        document.querySelectorAll('.nav-tab').forEach((btn) => {
+          const active = btn.dataset.tab === tab;
+          btn.classList.toggle('brutal-btn-primary', active);
+          btn.classList.toggle('brutal-btn-outline', !active);
+        });
+
+        const optAll = document.getElementById('opt-all-branches');
+        if (tab === 'pos') {
+          optAll.disabled = true;
+          if (currentBranch === 'all') {
+            currentBranch = 'pajajaran';
+            document.getElementById('branch-switcher').value = 'pajajaran';
+          }
+          catalogFilter = 'Semua';
+          renderPOS();
+        } else {
+          optAll.disabled = (tab === 'catalog');
+          if (tab === 'catalog') {
+            const cb = document.getElementById('cat-tab-branch');
+            if (currentBranch !== 'all') cb.value = currentBranch;
+            renderCatalogTab();
+          }
+          if (tab === 'cashflow') renderCashflow();
+          if (tab === 'recap') renderRecap();
+          if (tab === 'settings') renderSettings();
+        }
+      };
+
+      // ==================== RENDER POS ====================
+      const renderPOS = () => {
+        const b = BRANCHES[currentBranch] || BRANCHES.pajajaran;
+        document.getElementById('pos-branch-subtitle').textContent = `${b.name} — ${b.address}`;
+        document.getElementById('pos-branch-social').textContent = b.social;
+
+        const allBranchItems = state.catalog[currentBranch] || [];
+        document.getElementById('pos-item-count').textContent = `${allBranchItems.length} layanan`;
+
+        // Build dynamic category pills for this branch
+        const categories = ['Semua', ...new Set(allBranchItems.map((it) => it.type))];
+        if (!categories.includes(catalogFilter)) catalogFilter = 'Semua';
+
+        const pillContainer = document.getElementById('category-pills');
+        pillContainer.innerHTML = categories.map((cat) => {
+          const active = cat === catalogFilter;
+          return `<button type="button" data-cat="${esc(cat)}" class="cat-filter brutal-btn ${active ? 'brutal-btn-primary' : 'brutal-btn-outline'} px-2.5 py-1 text-[11px] font-mono cursor-pointer">${esc(cat)}</button>`;
+        }).join('');
+        pillContainer.querySelectorAll('.cat-filter').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            catalogFilter = btn.dataset.cat;
+            renderPOS();
+          });
+        });
+
+        // Show piercing note when relevant
+        const noteEl = document.getElementById('piercing-note');
+        if (catalogFilter === 'EAR PIERCING' || catalogFilter === 'NOSE PIERCING') {
+          noteEl.classList.remove('hidden');
+        } else {
+          noteEl.classList.add('hidden');
+        }
+
+        const q = document.getElementById('pos-search').value.trim().toLowerCase();
+        const items = allBranchItems.filter((it) => {
+          const matchCat = catalogFilter === 'Semua' || it.type === catalogFilter;
+          const matchQ = !q || it.name.toLowerCase().includes(q) || it.type.toLowerCase().includes(q);
+          return matchCat && matchQ;
+        });
+
+        const grid = document.getElementById('catalog-grid');
+        grid.innerHTML = items.length ? items.map((it) => {
+          const isProduct = it.kind === 'product';
+          const stockNum = Number(it.stock ?? 0);
+          const outOfStock = isProduct && stockNum <= 0;
+          return `
+          <button type="button" data-id="${esc(it.id)}" ${outOfStock ? 'disabled' : ''}
+            class="add-item-btn text-left brutal-card p-3 ${outOfStock ? 'opacity-45 cursor-not-allowed bg-zinc-100' : 'hover:bg-black hover:text-white cursor-pointer'} transition-colors flex flex-col justify-between min-h-[88px]">
+            <div>
+              <div class="flex items-center justify-between gap-1">
+                <span class="text-[9px] font-mono uppercase opacity-70 truncate">${esc(it.type)}</span>
+                ${isProduct ? `<span class="text-[9px] font-mono px-1 rounded border border-current shrink-0">Stok: ${stockNum}</span>` : ''}
+              </div>
+              <p class="font-bold text-xs sm:text-sm leading-snug mt-0.5">${esc(it.name)}</p>
+            </div>
+            <p class="font-mono font-bold text-xs sm:text-sm tabular-nums mt-2">${outOfStock ? 'HABIS' : fmtRp(it.price)}</p>
+          </button>`;
+        }).join('') : `<p class="col-span-full text-xs font-mono text-zinc-500 text-center py-6">Tidak ada layanan ditemukan.</p>`;
+
+        grid.querySelectorAll('.add-item-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const item = allBranchItems.find((x) => x.id === btn.dataset.id);
+            if (!item) return;
+            const existing = cart.find((c) => c.id === item.id);
+            if (item.kind === 'product') {
+              const curQty = existing ? existing.qty : 0;
+              if (curQty + 1 > Number(item.stock ?? 0)) {
+                return showToast(`Stok ${item.name} hanya tersisa ${item.stock ?? 0}`);
+              }
+            }
+            if (existing) existing.qty += 1;
+            else cart.push({ id: item.id, name: item.name, price: item.price, qty: 1 });
+            renderCart();
+          });
+        });
+
+        const today = todayStr();
+        const todayTx = state.transactions.filter((tx) => tx.branch === currentBranch && tx.date === today);
+        document.getElementById('pos-stat-count').textContent = todayTx.length;
+        document.getElementById('pos-stat-omzet').textContent = fmtRp(todayTx.reduce((s, x) => s + x.total, 0));
+
+        renderCart();
+      };
+
+      const renderCart = () => {
+        const container = document.getElementById('cart-items');
+        const total = cart.reduce((s, c) => s + c.price * c.qty, 0);
+        document.getElementById('cart-total').textContent = fmtRp(total);
+        document.getElementById('btn-checkout').disabled = cart.length === 0;
+
+        if (!cart.length) {
+          container.innerHTML = `<p class="text-xs text-zinc-500 text-center py-6 font-mono">Keranjang masih kosong</p>`;
+        } else {
+          container.innerHTML = cart.map((c, idx) => `
+            <div class="py-2 flex items-center justify-between gap-2 text-xs">
+              <div class="min-w-0">
+                <p class="font-semibold truncate">${esc(c.name)}</p>
+                <p class="font-mono text-zinc-500 tabular-nums">${fmtRp(c.price)} × ${c.qty}</p>
+              </div>
+              <div class="flex items-center gap-1 shrink-0">
+                <button type="button" data-idx="${idx}" class="qty-dec w-6 h-6 border border-black rounded font-mono hover:bg-black hover:text-white cursor-pointer">-</button>
+                <span class="w-5 text-center font-mono font-bold tabular-nums">${c.qty}</span>
+                <button type="button" data-idx="${idx}" class="qty-inc w-6 h-6 border border-black rounded font-mono hover:bg-black hover:text-white cursor-pointer">+</button>
+                <button type="button" data-idx="${idx}" title="Hapus" class="qty-rm ml-1 text-xs font-mono hover:font-bold cursor-pointer">×</button>
+              </div>
+            </div>
+          `).join('');
+
+          container.querySelectorAll('.qty-dec').forEach((b) => b.addEventListener('click', () => {
+            const i = Number(b.dataset.idx);
+            cart[i].qty -= 1;
+            if (cart[i].qty <= 0) cart.splice(i, 1);
+            renderCart();
+          }));
+          container.querySelectorAll('.qty-inc').forEach((b) => b.addEventListener('click', () => {
+            const idx = Number(b.dataset.idx);
+            const c = cart[idx];
+            const src = (state.catalog[currentBranch] || []).find((x) => x.id === c.id);
+            if (src && src.kind === 'product' && c.qty + 1 > Number(src.stock ?? 0)) {
+              return showToast(`Stok ${c.name} hanya tersisa ${src.stock ?? 0}`);
+            }
+            c.qty += 1;
+            renderCart();
+          }));
+          container.querySelectorAll('.qty-rm').forEach((b) => b.addEventListener('click', () => {
+            cart.splice(Number(b.dataset.idx), 1);
+            renderCart();
+          }));
+        }
+
+        const cashBox = document.getElementById('cash-box');
+        if (selectedMethod === 'Tunai') {
+          cashBox.classList.remove('hidden');
+          const recv = Number(document.getElementById('cash-received').value) || 0;
+          const change = recv - total;
+          document.getElementById('cash-change').textContent = change >= 0 ? fmtRp(change) : 'Kurang ' + fmtRp(Math.abs(change));
+        } else {
+          cashBox.classList.add('hidden');
+        }
+      };
+
+      const generateTxId = (dateStr) => {
+        const clean = dateStr.replace(/-/g, '');
+        const countToday = state.transactions.filter((t) => t.date === dateStr).length + 1;
+        return `HD-${clean}-${String(countToday).padStart(3, '0')}`;
+      };
+
+      const buildReceiptText = (tx, cashRecv = 0) => {
+        const b = BRANCHES[tx.branch];
+        const lines = [
+          '--------------------------------',
+          `  ${b.name}`,
+          `  ${b.address}`,
+          `  Booking WA: ${b.booking}`,
+          '--------------------------------',
+          `ID      : ${tx.id}`,
+          `Tanggal : ${tx.date} ${tx.time} WIB`,
+          `Stylist : ${tx.stylist}`,
+          `Metode  : ${tx.method}`,
+          ...(tx.note ? [`Catatan : ${tx.note}`] : []),
+          '--------------------------------',
+          ...tx.items.map((it) => `${it.name} (${it.qty}x)\n  ${fmtRp(it.price * it.qty).padStart(28)}`),
+          '--------------------------------',
+          `TOTAL   : ${fmtRp(tx.total).padStart(22)}`
+        ];
+        if (tx.method === 'Tunai' && cashRecv >= tx.total) {
+          lines.push(`TUNAI   : ${fmtRp(cashRecv).padStart(22)}`);
+          lines.push(`KEMBALI : ${fmtRp(cashRecv - tx.total).padStart(22)}`);
+        }
+        lines.push(
+          '--------------------------------',
+          '  Terima kasih atas kunjungan   ',
+          "       anda di Hairs'Doel!      ",
+          '--------------------------------'
+        );
+        return lines.join('\n');
+      };
+
+      // ==================== RENDER CASHFLOW ====================
+      const renderCashflow = () => {
+        const ym = document.getElementById('cf-month').value || thisMonthStr();
+        const matchBranch = (b) => currentBranch === 'all' || b === currentBranch;
+
+        const posTx = state.transactions.filter((t) => t.date.startsWith(ym) && matchBranch(t.branch));
+        const posIn = posTx.reduce((s, t) => s + t.total, 0);
+
+        const cfItems = state.cashflow.filter((c) => c.date.startsWith(ym) && matchBranch(c.branch));
+        const manualIn = cfItems.filter((c) => c.type === 'income').reduce((s, c) => s + c.amount, 0);
+        const totalOut = cfItems.filter((c) => c.type === 'expense').reduce((s, c) => s + c.amount, 0);
+        const totalIn = posIn + manualIn;
+        const net = totalIn - totalOut;
+        const margin = totalIn > 0 ? Math.round((net / totalIn) * 100) : 0;
+
+        document.getElementById('cf-in').textContent = fmtRp(totalIn);
+        document.getElementById('cf-in-detail').textContent = `POS: ${fmtRp(posIn)} • Manual: ${fmtRp(manualIn)}`;
+        document.getElementById('cf-out').textContent = fmtRp(totalOut);
+        document.getElementById('cf-out-count').textContent = `${cfItems.filter((c) => c.type === 'expense').length} transaksi keluar`;
+        document.getElementById('cf-net').textContent = fmtRp(net);
+        document.getElementById('cf-margin').textContent = `Margin: ${margin}%`;
+
+        const q = document.getElementById('cf-search').value.trim().toLowerCase();
+        const filteredCf = cfItems
+          .filter((c) => !q || c.category.toLowerCase().includes(q) || c.desc.toLowerCase().includes(q))
+          .sort((a, b) => b.date.localeCompare(a.date));
+
+        const tbody = document.getElementById('cf-table-body');
+        tbody.innerHTML = filteredCf.length ? filteredCf.map((c) => `
+          <tr class="hover:bg-zinc-50">
+            <td class="p-3 font-mono whitespace-nowrap">${esc(c.date)}</td>
+            <td class="p-3 whitespace-nowrap">${esc(BRANCHES[c.branch]?.short || c.branch)}</td>
+            <td class="p-3">
+              <span class="px-1.5 py-0.5 text-[10px] font-mono border border-black rounded ${c.type === 'income' ? 'bg-black text-white' : 'bg-white text-black'}">
+                ${c.type === 'income' ? 'MASUK' : 'KELUAR'}
+              </span>
+            </td>
+            <td class="p-3 font-medium">${esc(c.category)}</td>
+            <td class="p-3 text-zinc-700">${esc(c.desc)}</td>
+            <td class="p-3 text-right font-mono font-bold tabular-nums">${c.type === 'income' ? '+' : '-'}${fmtRp(c.amount)}</td>
+            <td class="p-3 text-center">
+              <button data-cf-del="${esc(c.id)}" class="text-[11px] font-mono underline hover:font-bold cursor-pointer">Hapus</button>
+            </td>
+          </tr>
+        `).join('') : `<tr><td colspan="7" class="p-6 text-center font-mono text-zinc-500">Belum ada arus kas manual pada bulan ini.</td></tr>`;
+
+        tbody.querySelectorAll('[data-cf-del]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            requirePin(() => {
+              const id = btn.dataset.cfDel;
+              const target = state.cashflow.find((x) => x.id === id);
+              state.cashflow = state.cashflow.filter((x) => x.id !== id);
+              logAudit('DELETE_CASHFLOW', `Hapus arus kas: ${target?.desc || id}`);
+              saveState();
+              renderCashflow();
+              showToast('Data arus kas dihapus');
+            });
+          });
+        });
+
+        drawCashflowChart();
+      };
+
+      const drawCashflowChart = () => {
+        const canvas = document.getElementById('cf-chart');
+        if (!canvas) return;
+        const rect = canvas.parentElement.getBoundingClientRect();
+        const dpr = window.devicePixelRatio || 1;
+        canvas.width = Math.max(300, rect.width) * dpr;
+        canvas.height = Math.max(200, rect.height) * dpr;
+        const ctx = canvas.getContext('2d');
+        ctx.scale(dpr, dpr);
+
+        const W = canvas.width / dpr;
+        const H = canvas.height / dpr;
+        ctx.clearRect(0, 0, W, H);
+
+        const days = [];
+        for (let i = 6; i >= 0; i--) {
+          const d = new Date();
+          d.setDate(d.getDate() - i);
+          const ds = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+          const matchB = (b) => currentBranch === 'all' || b === currentBranch;
+          const inc = state.transactions.filter((t) => t.date === ds && matchB(t.branch)).reduce((s, t) => s + t.total, 0)
+            + state.cashflow.filter((c) => c.date === ds && c.type === 'income' && matchB(c.branch)).reduce((s, c) => s + c.amount, 0);
+          const exp = state.cashflow.filter((c) => c.date === ds && c.type === 'expense' && matchB(c.branch)).reduce((s, c) => s + c.amount, 0);
+          days.push({ label: ds.slice(8, 10) + '/' + ds.slice(5, 7), inc, exp });
+        }
+
+        const maxVal = Math.max(100000, ...days.flatMap((d) => [d.inc, d.exp]));
+        const padL = 52, padR = 12, padT = 14, padB = 26;
+        const plotW = W - padL - padR;
+        const plotH = H - padT - padB;
+
+        ctx.strokeStyle = '#E4E4E7';
+        ctx.lineWidth = 1;
+        ctx.font = '10px JetBrains Mono, monospace';
+        ctx.fillStyle = '#52525B';
+        ctx.textAlign = 'right';
+        for (let i = 0; i <= 4; i++) {
+          const y = padT + (plotH * i) / 4;
+          const val = Math.round(maxVal * (1 - i / 4));
+          ctx.beginPath();
+          ctx.moveTo(padL, y);
+          ctx.lineTo(W - padR, y);
+          ctx.stroke();
+          ctx.fillText(val >= 1000 ? `${Math.round(val / 1000)}k` : val, padL - 6, y + 3);
+        }
+
+        const groupW = plotW / days.length;
+        const barW = Math.min(18, groupW * 0.34);
+        ctx.textAlign = 'center';
+        days.forEach((d, idx) => {
+          const cx = padL + groupW * idx + groupW / 2;
+          const incH = (d.inc / maxVal) * plotH;
+          const expH = (d.exp / maxVal) * plotH;
+
+          ctx.fillStyle = '#000000';
+          ctx.fillRect(cx - barW - 1, padT + plotH - incH, barW, incH);
+
+          ctx.fillStyle = '#D4D4D8';
+          ctx.fillRect(cx + 1, padT + plotH - expH, barW, expH);
+          ctx.strokeStyle = '#000000';
+          ctx.lineWidth = 1;
+          ctx.strokeRect(cx + 1, padT + plotH - expH, barW, expH);
+
+          ctx.fillStyle = '#000000';
+          ctx.fillText(d.label, cx, H - 8);
+        });
+      };
+
+      // ==================== RENDER RECAP ====================
+      const getRecapTransactions = () => {
+        const matchB = (b) => currentBranch === 'all' || b === currentBranch;
+        if (recapMode === 'daily') {
+          const d = document.getElementById('recap-date').value || todayStr();
+          return state.transactions.filter((t) => t.date === d && matchB(t.branch));
+        }
+        const m = document.getElementById('recap-month').value || thisMonthStr();
+        return state.transactions.filter((t) => t.date.startsWith(m) && matchB(t.branch));
+      };
+
+      const renderRecap = () => {
+        const list = getRecapTransactions();
+        const totalOmzet = list.reduce((s, t) => s + t.total, 0);
+        const totalServices = list.reduce((s, t) => s + t.items.reduce((a, i) => a + i.qty, 0), 0);
+
+        const methods = { QRIS: 0, Tunai: 0, Transfer: 0 };
+        const stylists = { Doel: { count: 0, services: 0, omzet: 0 }, Goval: { count: 0, services: 0, omzet: 0 }, Ebon: { count: 0, services: 0, omzet: 0 } };
+
+        list.forEach((t) => {
+          methods[t.method] = (methods[t.method] || 0) + t.total;
+          if (!stylists[t.stylist]) stylists[t.stylist] = { count: 0, services: 0, omzet: 0 };
+          stylists[t.stylist].count += 1;
+          stylists[t.stylist].services += t.items.reduce((a, i) => a + i.qty, 0);
+          stylists[t.stylist].omzet += t.total;
+        });
+
+        const topMethod = Object.entries(methods).sort((a, b) => b[1] - a[1])[0];
+        document.getElementById('recap-omzet').textContent = fmtRp(totalOmzet);
+        document.getElementById('recap-count').textContent = list.length;
+        document.getElementById('recap-services-count').textContent = totalServices;
+        document.getElementById('recap-top-method').textContent = topMethod && topMethod[1] > 0 ? topMethod[0] : '-';
+
+        document.getElementById('recap-payment-breakdown').innerHTML = Object.entries(methods).map(([m, val]) => {
+          const pct = totalOmzet > 0 ? Math.round((val / totalOmzet) * 100) : 0;
+          return `
+            <div>
+              <div class="flex justify-between mb-1">
+                <span class="font-bold">${esc(m)}</span>
+                <span class="tabular-nums">${fmtRp(val)} (${pct}%)</span>
+              </div>
+              <div class="w-full h-2.5 bg-zinc-200 border border-black rounded-sm overflow-hidden">
+                <div class="h-full bg-black" style="width:${pct}%"></div>
+              </div>
+            </div>`;
+        }).join('');
+
+        document.getElementById('recap-stylist-breakdown').innerHTML = Object.entries(stylists).map(([st, d]) => {
+          const pct = totalOmzet > 0 ? Math.round((d.omzet / totalOmzet) * 100) : 0;
+          return `
+            <div>
+              <div class="flex justify-between mb-1">
+                <span class="font-bold">${esc(st)} (${d.count} nota • ${d.services} layanan)</span>
+                <span class="tabular-nums">${fmtRp(d.omzet)} (${pct}%)</span>
+              </div>
+              <div class="w-full h-2.5 bg-zinc-200 border border-black rounded-sm overflow-hidden">
+                <div class="h-full bg-black" style="width:${pct}%"></div>
+              </div>
+            </div>`;
+        }).join('');
+
+        const q = document.getElementById('recap-search').value.trim().toLowerCase();
+        const rows = list.filter((t) => {
+          if (!q) return true;
+          const itemsStr = t.items.map((i) => i.name).join(' ').toLowerCase();
+          return t.id.toLowerCase().includes(q)
+            || t.stylist.toLowerCase().includes(q)
+            || t.method.toLowerCase().includes(q)
+            || itemsStr.includes(q)
+            || (t.note || '').toLowerCase().includes(q);
+        }).sort((a, b) => (b.date + b.time).localeCompare(a.date + a.time));
+
+        const tbody = document.getElementById('recap-table-body');
+        tbody.innerHTML = rows.length ? rows.map((t) => `
+          <tr class="hover:bg-zinc-50">
+            <td class="p-3 font-mono whitespace-nowrap">
+              <div class="font-bold">${esc(t.id)}</div>
+              <div class="text-[10px] text-zinc-500">${esc(t.date)} ${esc(t.time)}</div>
+            </td>
+            <td class="p-3 whitespace-nowrap">${esc(BRANCHES[t.branch]?.short || t.branch)}</td>
+            <td class="p-3 font-semibold">${esc(t.stylist)}</td>
+            <td class="p-3">
+              ${t.items.map((i) => `${esc(i.name)} <span class="font-mono text-zinc-500">(×${i.qty})</span>`).join(', ')}
+              ${t.note ? `<div class="text-[10px] font-mono text-zinc-500">Cat: ${esc(t.note)}</div>` : ''}
+            </td>
+            <td class="p-3"><span class="px-1.5 py-0.5 text-[10px] font-mono border border-black rounded">${esc(t.method)}</span></td>
+            <td class="p-3 text-right font-mono font-bold tabular-nums">${fmtRp(t.total)}</td>
+            <td class="p-3 text-center whitespace-nowrap space-x-2">
+              <button data-tx-view="${esc(t.id)}" class="text-[11px] font-mono underline font-bold cursor-pointer">Struk</button>
+              <button data-tx-del="${esc(t.id)}" class="text-[11px] font-mono underline cursor-pointer">Hapus</button>
+            </td>
+          </tr>
+        `).join('') : `<tr><td colspan="7" class="p-6 text-center font-mono text-zinc-500">Belum ada transaksi pada periode ini.</td></tr>`;
+
+        tbody.querySelectorAll('[data-tx-view]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const tx = state.transactions.find((x) => x.id === btn.dataset.txView);
+            if (!tx) return;
+            lastReceiptText = buildReceiptText(tx);
+            document.getElementById('receipt-content').textContent = lastReceiptText;
+            document.getElementById('modal-receipt').classList.remove('hidden');
+            document.getElementById('modal-receipt').classList.add('flex');
+          });
+        });
+
+        tbody.querySelectorAll('[data-tx-del]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            requirePin(() => {
+              const id = btn.dataset.txDel;
+              const target = state.transactions.find((x) => x.id === id);
+              state.transactions = state.transactions.filter((x) => x.id !== id);
+              logAudit('DELETE_TX', `Hapus transaksi ${id} (${fmtRp(target?.total || 0)})`);
+              saveState();
+              renderRecap();
+              showToast(`Transaksi ${id} dihapus`);
+            });
+          });
+        });
+      };
+
+      // ==================== RENDER KATALOG & STOK TAB ====================
+      const renderCatalogTab = () => {
+        const b = document.getElementById('cat-tab-branch').value || 'pajajaran';
+        const list = state.catalog[b] || [];
+
+        const filterSelect = document.getElementById('cat-tab-filter');
+        const prevFilter = filterSelect.value || 'Semua';
+        const cats = ['Semua', ...new Set(list.map((it) => it.type))];
+        filterSelect.innerHTML = cats.map((c) => `<option value="${esc(c)}">${esc(c)}</option>`).join('');
+        filterSelect.value = cats.includes(prevFilter) ? prevFilter : 'Semua';
+
+        const q = document.getElementById('cat-tab-search').value.trim().toLowerCase();
+        const activeCat = filterSelect.value;
+        const filtered = list.filter((it) => {
+          const matchCat = activeCat === 'Semua' || it.type === activeCat;
+          const matchQ = !q || it.name.toLowerCase().includes(q) || it.type.toLowerCase().includes(q);
+          return matchCat && matchQ;
+        });
+
+        document.getElementById('cat-tab-count').textContent = `${filtered.length} item`;
+        const tbody = document.getElementById('cat-tab-body');
+        tbody.innerHTML = filtered.length ? filtered.map((it) => {
+          const isProduct = it.kind === 'product';
+          return `
+          <tr class="hover:bg-zinc-50">
+            <td class="p-3 font-semibold">${esc(it.name)}</td>
+            <td class="p-3 font-mono text-[10px]">${esc(it.type)}</td>
+            <td class="p-3 font-mono text-[10px]">
+              <span class="px-1.5 py-0.5 border border-black rounded ${isProduct ? 'bg-black text-white' : 'bg-white text-black'}">
+                ${isProduct ? 'PRODUK' : 'JASA'}
+              </span>
+            </td>
+            <td class="p-3 text-right font-mono font-bold tabular-nums">${fmtRp(it.price)}</td>
+            <td class="p-3 text-center font-mono tabular-nums">${isProduct ? (it.stock ?? 0) : '-'}</td>
+            <td class="p-3 text-center whitespace-nowrap space-x-2">
+              <button data-edit-id="${esc(it.id)}" data-edit-branch="${esc(b)}" class="text-[11px] font-mono underline font-bold cursor-pointer">Edit</button>
+              <button data-del-id="${esc(it.id)}" data-del-branch="${esc(b)}" class="text-[11px] font-mono underline cursor-pointer">Hapus</button>
+            </td>
+          </tr>`;
+        }).join('') : `<tr><td colspan="6" class="p-6 text-center font-mono text-zinc-500">Tidak ada layanan atau barang ditemukan.</td></tr>`;
+
+        tbody.querySelectorAll('[data-edit-id]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const br = btn.dataset.editBranch;
+            const it = (state.catalog[br] || []).find((x) => x.id === btn.dataset.editId);
+            if (!it) return;
+            document.getElementById('edit-item-id').value = it.id;
+            document.getElementById('edit-item-branch').value = br;
+            document.getElementById('edit-item-name').value = it.name;
+            document.getElementById('edit-item-type').value = it.type;
+            document.getElementById('edit-item-kind').value = it.kind === 'product' ? 'product' : 'service';
+            document.getElementById('edit-item-price').value = it.price;
+            const stockInput = document.getElementById('edit-item-stock');
+            stockInput.value = it.kind === 'product' ? (it.stock ?? 0) : 0;
+            stockInput.disabled = it.kind !== 'product';
+            document.getElementById('modal-edit-item').classList.remove('hidden');
+            document.getElementById('modal-edit-item').classList.add('flex');
+          });
+        });
+
+        tbody.querySelectorAll('[data-del-id]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const br = btn.dataset.delBranch;
+            const id = btn.dataset.delId;
+            const target = (state.catalog[br] || []).find((x) => x.id === id);
+            state.catalog[br] = (state.catalog[br] || []).filter((x) => x.id !== id);
+            logAudit('DELETE_CATALOG', `Hapus ${target?.name || id} di ${BRANCHES[br].short}`);
+            saveState();
+            renderCatalogTab();
+            showToast('Item dihapus dari katalog');
+          });
+        });
+      };
+
+      // ==================== RENDER SETTINGS ====================
+      const renderSettings = () => {
+        document.getElementById('audit-log-body').innerHTML = state.auditLog.map((l) => `
+          <tr>
+            <td class="p-2.5 whitespace-nowrap text-zinc-500">${esc(l.time)}</td>
+            <td class="p-2.5 font-bold">${esc(l.action)}</td>
+            <td class="p-2.5">${esc(l.detail)}</td>
+          </tr>
+        `).join('');
+      };
+
+      // ==================== EXPORT CSV ====================
+      const downloadCSV = (filename, rows) => {
+        const csv = rows.map((r) => r.map((v) => `"${String(v ?? '').replace(/"/g, '""')}"`).join(',')).join('\n');
+        const blob = new Blob(['\uFEFF' + csv], { type: 'text/csv;charset=utf-8;' });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = filename;
+        a.click();
+        URL.revokeObjectURL(a.href);
+      };
+
+      // ==================== INIT ====================
+      document.addEventListener('DOMContentLoaded', () => {
+        // Inject inline SVG logos
+        document.getElementById('header-logo').innerHTML = getLogoSVG(30);
+        document.getElementById('pin-modal-logo').innerHTML = getLogoSVG(28);
+        document.getElementById('receipt-logo').innerHTML = getLogoSVG(26);
+
+        // Default dates
+        document.getElementById('cf-month').value = thisMonthStr();
+        document.getElementById('cf-date').value = todayStr();
+        document.getElementById('recap-date').value = todayStr();
+        document.getElementById('recap-month').value = thisMonthStr();
+
+        // Live Clock
+        const tick = () => {
+          document.getElementById('live-clock').textContent =
+            new Date().toLocaleTimeString('id-ID', { timeZone: 'Asia/Jakarta', hour12: false }) + ' WIB';
+        };
+        tick();
+        setInterval(tick, 1000);
+
+        // Tabs
+        document.querySelectorAll('.nav-tab').forEach((btn) => {
+          btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+        });
+
+        // Branch switcher with cart warning on POS
+        const branchSelect = document.getElementById('branch-switcher');
+        branchSelect.addEventListener('change', (e) => {
+          const nextBranch = e.target.value;
+          if (currentTab === 'pos' && cart.length > 0 && nextBranch !== currentBranch) {
+            pendingBranchSwitch = nextBranch;
+            branchSelect.value = currentBranch;
+            document.getElementById('modal-branch-warn').classList.remove('hidden');
+            document.getElementById('modal-branch-warn').classList.add('flex');
+            return;
+          }
+          currentBranch = nextBranch;
+          catalogFilter = 'Semua';
+          if (currentTab === 'pos') renderPOS();
+          if (currentTab === 'catalog') {
+            if (nextBranch !== 'all') document.getElementById('cat-tab-branch').value = nextBranch;
+            renderCatalogTab();
+          }
+          if (currentTab === 'cashflow') renderCashflow();
+          if (currentTab === 'recap') renderRecap();
+          if (currentTab === 'settings') renderSettings();
+        });
+
+        document.getElementById('btn-branch-cancel').addEventListener('click', () => {
+          pendingBranchSwitch = null;
+          document.getElementById('modal-branch-warn').classList.add('hidden');
+          document.getElementById('modal-branch-warn').classList.remove('flex');
+        });
+        document.getElementById('btn-branch-confirm').addEventListener('click', () => {
+          if (pendingBranchSwitch) {
+            currentBranch = pendingBranchSwitch;
+            branchSelect.value = currentBranch;
+            cart = [];
+            catalogFilter = 'Semua';
+            pendingBranchSwitch = null;
+            renderPOS();
+            showToast(`Beralih ke ${BRANCHES[currentBranch].name}`);
+          }
+          document.getElementById('modal-branch-warn').classList.add('hidden');
+          document.getElementById('modal-branch-warn').classList.remove('flex');
+        });
+
+        // Lock Toggle
+        document.getElementById('btn-lock-toggle').addEventListener('click', () => {
+          if (isUnlocked) {
+            isUnlocked = false;
+            updateLockUI();
+            if (currentTab === 'catalog' || currentTab === 'cashflow' || currentTab === 'settings') switchTab('pos');
+            showToast('Mode admin dikunci');
+          } else {
+            requirePin(() => showToast('Akses admin terbuka'));
+          }
+        });
+
+        // PIN Modal
+        const closePinModal = () => {
+          document.getElementById('modal-pin').classList.add('hidden');
+          document.getElementById('modal-pin').classList.remove('flex');
+          pendingUnlockAction = null;
+        };
+        document.getElementById('btn-pin-cancel').addEventListener('click', closePinModal);
+        const submitPin = () => {
+          const val = document.getElementById('pin-modal-input').value.trim();
+          if (val === state.pin) {
+            isUnlocked = true;
+            updateLockUI();
+            logAudit('LOGIN', 'Verifikasi PIN Admin berhasil.');
+            const cb = pendingUnlockAction;
+            closePinModal();
+            if (cb) cb();
+          } else {
+            document.getElementById('pin-modal-error').textContent = 'PIN salah! Coba lagi.';
+          }
+        };
+        document.getElementById('btn-pin-submit').addEventListener('click', submitPin);
+        document.getElementById('pin-modal-input').addEventListener('keydown', (e) => {
+          if (e.key === 'Enter') submitPin();
+        });
+
+        // POS search
+        document.getElementById('pos-search').addEventListener('input', renderPOS);
+
+        // Stylist & Payment selectors
+        document.querySelectorAll('.stylist-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            selectedStylist = btn.dataset.stylist;
+            document.querySelectorAll('.stylist-btn').forEach((b) => {
+              b.classList.toggle('brutal-btn-primary', b === btn);
+              b.classList.toggle('brutal-btn-outline', b !== btn);
+            });
+          });
+        });
+        document.querySelectorAll('.pay-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            selectedMethod = btn.dataset.method;
+            document.querySelectorAll('.pay-btn').forEach((b) => {
+              b.classList.toggle('brutal-btn-primary', b === btn);
+              b.classList.toggle('brutal-btn-outline', b !== btn);
+            });
+            renderCart();
+          });
+        });
+        document.getElementById('cash-received').addEventListener('input', renderCart);
+        document.querySelectorAll('.quick-cash').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const total = cart.reduce((s, c) => s + c.price * c.qty, 0);
+            document.getElementById('cash-received').value = btn.dataset.quick === 'exact' ? total : Number(btn.dataset.quick);
+            renderCart();
+          });
+        });
+
+        document.getElementById('btn-clear-cart').addEventListener('click', () => {
+          cart = [];
+          document.getElementById('cart-note').value = '';
+          document.getElementById('cash-received').value = '';
+          renderCart();
+        });
+
+        // Checkout
+        document.getElementById('btn-checkout').addEventListener('click', () => {
+          if (!cart.length) return showToast('Keranjang masih kosong!');
+          const total = cart.reduce((s, c) => s + c.price * c.qty, 0);
+          const cashRecv = Number(document.getElementById('cash-received').value) || 0;
+          if (selectedMethod === 'Tunai' && cashRecv < total) {
+            return showToast('Uang tunai kurang dari total bayar!');
+          }
+          const d = new Date();
+          const date = todayStr();
+          const tx = {
+            id: generateTxId(date),
+            branch: currentBranch,
+            date,
+            time: `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`,
+            stylist: selectedStylist,
+            method: selectedMethod,
+            items: cart.map((c) => ({ id: c.id, name: c.name, price: c.price, qty: c.qty })),
+            total,
+            note: document.getElementById('cart-note').value.trim()
+          };
+          // Kurangi stok otomatis untuk item bertipe Produk berstok
+          cart.forEach((c) => {
+            const src = (state.catalog[currentBranch] || []).find((x) => x.id === c.id);
+            if (src && src.kind === 'product') {
+              src.stock = Math.max(0, Number(src.stock ?? 0) - c.qty);
+            }
+          });
+          state.transactions.push(tx);
+          logAudit('CHECKOUT', `${tx.id} [${BRANCHES[tx.branch].short}] (${tx.stylist} - ${tx.method} - ${fmtRp(tx.total)})`);
+          saveState();
+
+          lastReceiptText = buildReceiptText(tx, cashRecv);
+          document.getElementById('receipt-content').textContent = lastReceiptText;
+          document.getElementById('modal-receipt').classList.remove('hidden');
+          document.getElementById('modal-receipt').classList.add('flex');
+
+          cart = [];
+          document.getElementById('cart-note').value = '';
+          document.getElementById('cash-received').value = '';
+          renderPOS();
+          showToast(`Transaksi ${tx.id} tersimpan!`);
+        });
+
+        // Receipt Modal
+        document.getElementById('btn-close-receipt').addEventListener('click', () => {
+          document.getElementById('modal-receipt').classList.add('hidden');
+          document.getElementById('modal-receipt').classList.remove('flex');
+        });
+        document.getElementById('btn-copy-receipt').addEventListener('click', () => {
+          const ta = document.createElement('textarea');
+          ta.value = "HAIRS'DOEL BARBER & STUDIO\n" + lastReceiptText;
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          ta.remove();
+          showToast('Struk disalin ke clipboard');
+        });
+        document.getElementById('btn-print-receipt').addEventListener('click', () => {
+          const pa = document.getElementById('print-area');
+          pa.innerHTML = `
+            <div style="max-width:300px;margin:0 auto;color:#000;font-family:'JetBrains Mono',monospace;">
+              <div style="display:flex;justify-content:center;margin-bottom:8px;">${getLogoSVG(26)}</div>
+              <pre style="font-size:11px;line-height:1.4;white-space:pre-wrap;margin:0;">${esc(lastReceiptText)}</pre>
+            </div>`;
+          window.print();
+        });
+
+        // Cashflow Form & Filters
+        document.getElementById('cf-month').addEventListener('change', renderCashflow);
+        document.getElementById('cf-search').addEventListener('input', renderCashflow);
+        document.getElementById('cf-form').addEventListener('submit', (e) => {
+          e.preventDefault();
+          const amt = Number(document.getElementById('cf-amount').value);
+          if (!(amt > 0)) return showToast('Nominal harus lebih dari 0');
+          const b = currentBranch === 'all' ? 'pajajaran' : currentBranch;
+          const entry = {
+            id: 'cf-' + Date.now(),
+            branch: b,
+            date: document.getElementById('cf-date').value || todayStr(),
+            type: document.getElementById('cf-type').value,
+            category: document.getElementById('cf-category').value,
+            amount: amt,
+            desc: document.getElementById('cf-desc').value.trim()
+          };
+          state.cashflow.push(entry);
+          logAudit('NEW_CASHFLOW', `${entry.type.toUpperCase()} ${fmtRp(amt)} - ${entry.desc}`);
+          saveState();
+          e.target.reset();
+          document.getElementById('cf-date').value = todayStr();
+          renderCashflow();
+          showToast('Arus kas tersimpan');
+        });
+        document.getElementById('btn-export-cf').addEventListener('click', () => {
+          const ym = document.getElementById('cf-month').value || thisMonthStr();
+          const rows = [['Tanggal', 'Cabang', 'Jenis', 'Kategori', 'Keterangan', 'Nominal']];
+          state.cashflow.filter((c) => c.date.startsWith(ym)).forEach((c) => {
+            rows.push([c.date, BRANCHES[c.branch]?.short || c.branch, c.type, c.category, c.desc, c.amount]);
+          });
+          downloadCSV(`cashflow-hairsdoel-${ym}.csv`, rows);
+        });
+
+        // Recap controls
+        document.getElementById('recap-mode-daily').addEventListener('click', () => {
+          recapMode = 'daily';
+          document.getElementById('recap-mode-daily').classList.add('brutal-btn-primary');
+          document.getElementById('recap-mode-daily').classList.remove('brutal-btn-outline');
+          document.getElementById('recap-mode-monthly').classList.remove('brutal-btn-primary');
+          document.getElementById('recap-mode-monthly').classList.add('brutal-btn-outline');
+          document.getElementById('recap-date').classList.remove('hidden');
+          document.getElementById('recap-month').classList.add('hidden');
+          renderRecap();
+        });
+        document.getElementById('recap-mode-monthly').addEventListener('click', () => {
+          recapMode = 'monthly';
+          document.getElementById('recap-mode-monthly').classList.add('brutal-btn-primary');
+          document.getElementById('recap-mode-monthly').classList.remove('brutal-btn-outline');
+          document.getElementById('recap-mode-daily').classList.remove('brutal-btn-primary');
+          document.getElementById('recap-mode-daily').classList.add('brutal-btn-outline');
+          document.getElementById('recap-month').classList.remove('hidden');
+          document.getElementById('recap-date').classList.add('hidden');
+          renderRecap();
+        });
+        document.getElementById('recap-date').addEventListener('change', renderRecap);
+        document.getElementById('recap-month').addEventListener('change', renderRecap);
+        document.getElementById('recap-search').addEventListener('input', renderRecap);
+        document.getElementById('btn-export-recap').addEventListener('click', () => {
+          const list = getRecapTransactions();
+          const period = recapMode === 'daily'
+            ? (document.getElementById('recap-date').value || todayStr())
+            : (document.getElementById('recap-month').value || thisMonthStr());
+          const rows = [['ID', 'Tanggal', 'Waktu', 'Cabang', 'Stylist', 'Metode', 'Layanan', 'Catatan', 'Total']];
+          list.forEach((t) => {
+            rows.push([
+              t.id, t.date, t.time, BRANCHES[t.branch]?.short || t.branch,
+              t.stylist, t.method,
+              t.items.map((i) => `${i.name} (x${i.qty})`).join('; '),
+              t.note || '', t.total
+            ]);
+          });
+          downloadCSV(`rekapan-hairsdoel-${period}.csv`, rows);
+        });
+        document.getElementById('btn-print-recap').addEventListener('click', () => {
+          const list = getRecapTransactions();
+          const period = recapMode === 'daily'
+            ? (document.getElementById('recap-date').value || todayStr())
+            : (document.getElementById('recap-month').value || thisMonthStr());
+          const omzet = list.reduce((s, t) => s + t.total, 0);
+          const pa = document.getElementById('print-area');
+          pa.innerHTML = `
+            <div style="font-family:'Inter',sans-serif;color:#000;max-width:720px;margin:0 auto;">
+              <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid #000;padding-bottom:8px;margin-bottom:12px;">
+                <div>${getLogoSVG(28)}</div>
+                <div style="text-align:right;font-family:'JetBrains Mono',monospace;font-size:11px;">
+                  <div><strong>LAPORAN REKAPAN (${recapMode === 'daily' ? 'HARIAN' : 'BULANAN'})</strong></div>
+                  <div>Periode: ${esc(period)}</div>
+                </div>
+              </div>
+              <p style="font-family:'JetBrains Mono',monospace;font-size:12px;margin-bottom:10px;">
+                Total Transaksi: <strong>${list.length}</strong> &nbsp;|&nbsp; Total Omzet: <strong>${fmtRp(omzet)}</strong>
+              </p>
+              <table style="width:100%;border-collapse:collapse;font-size:11px;font-family:'JetBrains Mono',monospace;">
+                <thead>
+                  <tr style="border-bottom:1.5px solid #000;text-align:left;">
+                    <th style="padding:6px;">ID / Waktu</th>
+                    <th style="padding:6px;">Cabang</th>
+                    <th style="padding:6px;">Stylist</th>
+                    <th style="padding:6px;">Metode</th>
+                    <th style="padding:6px;text-align:right;">Total</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  ${list.map((t) => `
+                    <tr style="border-bottom:1px solid #ddd;">
+                      <td style="padding:6px;">${esc(t.id)} (${esc(t.date)} ${esc(t.time)})</td>
+                      <td style="padding:6px;">${esc(BRANCHES[t.branch]?.short || t.branch)}</td>
+                      <td style="padding:6px;">${esc(t.stylist)}</td>
+                      <td style="padding:6px;">${esc(t.method)}</td>
+                      <td style="padding:6px;text-align:right;">${fmtRp(t.total)}</td>
+                    </tr>`).join('')}
+                </tbody>
+              </table>
+            </div>`;
+          window.print();
+        });
+
+        // Katalog & Stok Tab Listeners
+        document.getElementById('cat-tab-branch').addEventListener('change', renderCatalogTab);
+        document.getElementById('cat-tab-search').addEventListener('input', renderCatalogTab);
+        document.getElementById('cat-tab-filter').addEventListener('change', renderCatalogTab);
+        document.getElementById('cat-add-kind').addEventListener('change', (e) => {
+          const stockEl = document.getElementById('cat-add-stock');
+          const isProd = e.target.value === 'product';
+          stockEl.disabled = !isProd;
+          if (!isProd) stockEl.value = 0;
+        });
+        document.getElementById('cat-add-form').addEventListener('submit', (e) => {
+          e.preventDefault();
+          const b = document.getElementById('cat-tab-branch').value;
+          const name = document.getElementById('cat-add-name').value.trim();
+          const type = document.getElementById('cat-add-type').value;
+          const kind = document.getElementById('cat-add-kind').value;
+          const price = Number(document.getElementById('cat-add-price').value);
+          const stock = kind === 'product' ? Math.max(0, Number(document.getElementById('cat-add-stock').value) || 0) : 0;
+          if (!name || !(price > 0)) return showToast('Nama dan harga wajib valid!');
+          state.catalog[b].push({ id: `${b}-${Date.now()}`, name, type, kind, price, stock });
+          logAudit('ADD_CATALOG', `Tambah ${name} (${kind === 'product' ? 'Produk, stok ' + stock : 'Jasa'}, ${fmtRp(price)}) di ${BRANCHES[b].short}`);
+          saveState();
+          e.target.reset();
+          document.getElementById('cat-add-stock').disabled = true;
+          renderCatalogTab();
+          showToast(`"${name}" ditambahkan ke ${BRANCHES[b].short}`);
+        });
+
+        // Edit Modal Listeners
+        const closeEditModal = () => {
+          document.getElementById('modal-edit-item').classList.add('hidden');
+          document.getElementById('modal-edit-item').classList.remove('flex');
+        };
+        document.getElementById('btn-edit-close').addEventListener('click', closeEditModal);
+        document.getElementById('btn-edit-cancel').addEventListener('click', closeEditModal);
+        document.getElementById('edit-item-kind').addEventListener('change', (e) => {
+          const st = document.getElementById('edit-item-stock');
+          st.disabled = e.target.value !== 'product';
+          if (st.disabled) st.value = 0;
+        });
+        document.getElementById('edit-item-form').addEventListener('submit', (e) => {
+          e.preventDefault();
+          const br = document.getElementById('edit-item-branch').value;
+          const id = document.getElementById('edit-item-id').value;
+          const it = (state.catalog[br] || []).find((x) => x.id === id);
+          if (!it) return closeEditModal();
+          const newName = document.getElementById('edit-item-name').value.trim();
+          const newType = document.getElementById('edit-item-type').value;
+          const newKind = document.getElementById('edit-item-kind').value;
+          const newPrice = Number(document.getElementById('edit-item-price').value);
+          const newStock = newKind === 'product' ? Math.max(0, Number(document.getElementById('edit-item-stock').value) || 0) : 0;
+          if (!newName || !(newPrice > 0)) return showToast('Input tidak valid!');
+          it.name = newName;
+          it.type = newType;
+          it.kind = newKind;
+          it.price = newPrice;
+          it.stock = newStock;
+          logAudit('EDIT_CATALOG', `Ubah ${newName} (${fmtRp(newPrice)}${newKind === 'product' ? ', stok ' + newStock : ''}) di ${BRANCHES[br].short}`);
+          saveState();
+          closeEditModal();
+          renderCatalogTab();
+          showToast('Perubahan disimpan!');
+        });
+
+        document.getElementById('btn-go-catalog').addEventListener('click', () => switchTab('catalog'));
+
+        // Settings: Change PIN
+        document.getElementById('pin-form').addEventListener('submit', (e) => {
+          e.preventDefault();
+          const oldPin = document.getElementById('pin-old').value.trim();
+          const newPin = document.getElementById('pin-new').value.trim();
+          if (oldPin !== state.pin) return showToast('PIN lama salah!');
+          if (!/^\d{4,6}$/.test(newPin)) return showToast('PIN baru harus 4-6 angka!');
+          state.pin = newPin;
+          logAudit('CHANGE_PIN', 'PIN Admin berhasil diperbarui');
+          saveState();
+          e.target.reset();
+          showToast('PIN berhasil diubah');
+        });
+
+        // Backup & Restore
+        document.getElementById('btn-backup-json').addEventListener('click', () => {
+          const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+          const a = document.createElement('a');
+          a.href = URL.createObjectURL(blob);
+          a.download = `hairsdoel-backup-${todayStr()}.json`;
+          a.click();
+          URL.revokeObjectURL(a.href);
+          showToast('Backup JSON diunduh');
+        });
+        document.getElementById('input-restore-json').addEventListener('change', (e) => {
+          const file = e.target.files?.[0];
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = () => {
+            try {
+              const data = JSON.parse(String(reader.result));
+              if (!data.catalog || !Array.isArray(data.transactions)) throw new Error();
+              state = data;
+              logAudit('RESTORE', `Restore data dari ${file.name}`);
+              saveState();
+              renderSettings();
+              showToast('Data berhasil di-restore!');
+            } catch {
+              showToast('File backup tidak valid!');
+            }
+          };
+          reader.readAsText(file);
+        });
+        document.getElementById('btn-reset-catalog').addEventListener('click', () => {
+          state.catalog = defaultCatalog();
+          logAudit('RESET_CATALOG', 'Pricelist dikembalikan ke default resmi kedua cabang');
+          saveState();
+          renderSettings();
+          showToast('Pricelist resmi dipulihkan');
+        });
+        document.getElementById('btn-clear-seed').addEventListener('click', () => {
+          state.transactions = [];
+          state.cashflow = [];
+          logAudit('RESET_TX', 'Semua transaksi & cashflow dikosongkan');
+          saveState();
+          renderSettings();
+          showToast('Semua transaksi telah dikosongkan');
+        });
+
+        window.addEventListener('resize', () => {
+          if (currentTab === 'cashflow') drawCashflowChart();
+        });
+
+        renderPOS();
+
+        // Single-file mode: tidak memerlukan sw.js eksternal
+      });
+    })();
+  </script>
+</body>
+
+</html>
